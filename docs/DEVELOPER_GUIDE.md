@@ -77,7 +77,7 @@ prism_ssize_t prism_decompress(
 ### Linking Example (Linux)
 ```bash
 gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
-    -Wl,-rpath,'$ORIGIN/../target/release' -lm -lpthread -ldl -o prism_c_example
+    -Wl,-rpath,"$PWD/target/release" -lm -lpthread -ldl -o prism_c_example
 ./prism_c_example
 ```
 

@@ -96,7 +96,7 @@ prism_ssize_t dlen = prism_decompress(dst, (size_t)clen, restored, (size_t)orig)
 - 컴파일 및 실행:
 ```bash
 gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
-    -Wl,-rpath,'$ORIGIN/../target/release' -lm -lpthread -ldl -o /tmp/prism_c_example
+    -Wl,-rpath,"$PWD/target/release" -lm -lpthread -ldl -o /tmp/prism_c_example
 /tmp/prism_c_example
 ```
 

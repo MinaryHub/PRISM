@@ -3,7 +3,7 @@
  *
  * Build & run on Linux (after `cargo build --release`):
  *   gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
- *       -Wl,-rpath,'$ORIGIN/../target/release' -lm -lpthread -ldl -o /tmp/prism_c_example
+ *       -Wl,-rpath,"$PWD/target/release" -lm -lpthread -ldl -o /tmp/prism_c_example
  *   /tmp/prism_c_example
  */
 
