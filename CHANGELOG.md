@@ -2,28 +2,24 @@
 
 All notable changes to **PRISM** are documented in this file.
 
+## [1.1.0] - 2027-01-01
+### Added
+- **5-Language Ready-to-Use Distributable Libraries**:
+  - **C++17**: Header-only `include/prism.hpp` + CMake package `cmake/PrismCodecConfig.cmake` (`Prism::PrismCodec`) + prebuilt multi-OS packages `prism-cpp-1.1.0-<os>.{tar.gz,zip}` + `examples/cpp_example.cpp`.
+  - **Java / Kotlin**: Pure-Rust zero-dependency JNI bridge (`src/jni_bridge.rs`) + universal multi-OS JAR (`prism-codec-1.1.0.jar`, `prism-codec-1.1.0-sources.jar`, Java 8+ bytecode) with embedded Linux/macOS/Windows natives + `examples/JavaExample.java`.
+  - **C# / .NET**: Multi-OS NuGet package `MinaryHub.Prism.1.1.0.nupkg` & `prism-csharp-1.1.0.zip` (`.NET 8.0`, XML docs, automatic `NativeLibrary` resolver) + `examples/csharp/`.
+  - **Python**: Universal multi-OS PEP 427 Wheel `prism_codec-1.1.0-py3-none-any.whl` bundling native binaries in `prism/_native/` + PEP 561 `py.typed` + `compress_str`/`decompress_str`.
+  - **Rust**: Packaged `prism-codec-1.1.0.crate` + Git tag `v1.1.0`.
+- Automated 5-language CI verification and multi-OS library release pipeline in `.github/workflows/{ci.yml,release.yml}`.
+
 ## [1.0.0] - 2027-01-01
 ### Added
-- **Official Developer SDKs**:
-  - Panic-safe C/C++ ABI (`src/ffi.rs`, `include/prism.h`) compiled as both shared (`cdylib`) and static (`staticlib`) native libraries (`libprism_codec`).
-  - Zero-dependency Python SDK (`bindings/python/prism.py`) with automatic shared library discovery and file/memory helpers.
-  - Runnable developer examples for Rust (`examples/basic_memory.rs`, `examples/streaming_io.rs`), C (`examples/c_example.c`), and Python (`examples/python_example.py`) plus 4 realistic sample datasets (`examples/sample_data/`).
-- **Demo Programs**:
-  - Native interactive terminal showcase & file dissector binary `prism-demo` (`src/bin/prism_demo.rs`).
-  - Standalone offline interactive browser lab (`demo/prism_interactive_lab.html`) with live structural decomposition playground and benchmark explorer.
-- **Documentation & Automation**:
-  - Plain-Korean user guide (`README.md`, `docs/USER_GUIDE_KO.md`), full multi-language developer reference (`docs/DEVELOPER_GUIDE.md`), and `.prsm` v2 binary specification (`docs/ALGORITHM_AND_FORMAT.md`).
-  - Dual MIT / Apache-2.0 licenses and GitHub Actions CI + multi-platform Release workflows.
+- Official Developer SDKs (Rust crate, C FFI `prism.h`, Python ctypes wrapper), 4 sample datasets, `prism-demo`, offline browser lab (`demo/prism_interactive_lab.html`), plain-Korean guides, and multi-OS GitHub Release.
 
 ## [0.2.0] - 2026-12-31
 ### Added
-- Relational key-grouped delta (`COL_INT/DEC_KEY_DELTA`), periodic stride delta, simultaneous front-back (LCP+LCS), recursive sub-column splitting, and automatic CSV header-row isolation.
-- Sentinel BWT + Move-To-Front (`BwtMtf`), IEEE-754 total-order `Float32Pred1/4`, and extended `X86Bcj` (`0xE8`/`0xE9`/`0x0F 0x8x`).
-- `LZ-rANS` v2 (3-byte close matches, log2 bit-packed offset slots, 4-class clustered literals).
-- `CM-ARC` v2 (block-proportional table sizing, 8-bit tagged hash entries, 2-way associative 4B/8B `MatchModel`, 10 predictors, adaptive SGD learning rates).
-- Heterogeneous 8 KiB regime-change block splitter and bounded-RAM streaming I/O (`compress_stream`, `decompress_stream`, CLI `-` stdin/stdout piping).
-- Achieved **8.114x (`0.986 bpb`)** aggregate ratio across 6 compressible datasets (-19.0% vs v0.1.0, -37.1% vs `xz -9`).
+- Relational key-grouped/periodic delta, Front-Back LCP+LCS, Sub-Split columns, CSV header isolation, Sentinel BWT+MTF, IEEE-754 `Float32Pred1/4`, extended `X86Bcj`, `LZ-rANS` v2, `CM-ARC` v2 (10 models, 8-bit tagged tables), regime-change block splitter, and bounded-RAM streaming I/O (**8.114x / 0.986 bpb**).
 
 ## [0.1.0] - 2026-12-31
 ### Added
-- Initial pure-Rust implementation of PRISM: ASTD (`SkeletonColumnar`, `RecordColumnar`, `LexDict`, `ByteShuffle`, `StrideDelta`, `X86Bcj`), 64-bit `LZ-rANS`, `CM-ARC` neural context mixer, multi-core MDL block tournament, CRC32 + 64-bit frame integrity, and `prism` CLI.
+- Initial pure-Rust implementation of PRISM (ASTD + LZ-rANS + CM-ARC + MDL block tournament).

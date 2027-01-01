@@ -1,4 +1,4 @@
-name: Build & Release SDK
+name: Build & Release Multi-Language Libraries
 
 on:
   workflow_dispatch:
@@ -16,22 +16,24 @@ jobs:
   version:
     name: Verify Cargo.toml matches tag
     runs-on: ubuntu-latest
+    outputs:
+      ver: ${{ steps.getver.outputs.ver }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - id: getver
         shell: bash
         env:
           TAG: ${{ github.ref_name }}
         run: |
           VER="$(awk -F'"' '/^version *=/{print $2; exit}' Cargo.toml)"
-          if [ "$TAG" != "v$VER" ]; then
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          if [[ "$TAG" == v* ]] && [ "$TAG" != "v$VER" ]; then
             echo "::error::Tag $TAG does not match Cargo.toml version $VER"
             exit 1
           fi
 
-  build-sdk:
-    name: Build SDK (${{ matrix.label }})
+  build-native:
+    name: Native & C++ Library (${{ matrix.label }})
     needs: version
     runs-on: ${{ matrix.os }}
     strategy:
@@ -63,63 +65,146 @@ jobs:
         with:
           key: release-${{ matrix.label }}
 
-      - name: Build release binaries & libraries
+      - name: Build release libraries & binaries
         run: cargo build --release --target ${{ matrix.target }}
 
-      - name: Package SDK (Unix)
+      - name: Package C++ Library & Native Stage (Unix)
         if: runner.os != 'Windows'
         shell: bash
+        env:
+          VER: ${{ needs.version.outputs.ver }}
         run: |
-          VER="$(awk -F'"' '/^version *=/{print $2; exit}' Cargo.toml)"
-          ROOT="dist/prism-${VER}-${{ matrix.label }}-sdk"
-          mkdir -p "$ROOT/bin" "$ROOT/lib" "$ROOT/include" "$ROOT/bindings/python"
-          cp "target/${{ matrix.target }}/release/prism" "$ROOT/bin/"
-          cp "target/${{ matrix.target }}/release/prism-demo" "$ROOT/bin/"
-          cp "target/${{ matrix.target }}/release/libprism_codec."* "$ROOT/lib/"
-          cp include/prism.h "$ROOT/include/"
-          cp bindings/python/prism.py "$ROOT/bindings/python/"
-          cp -r examples demo docs README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE "$ROOT/"
-          tar -C dist -czf "dist/prism-${VER}-${{ matrix.label }}-sdk.tar.gz" "prism-${VER}-${{ matrix.label }}-sdk"
+          # Stage native shared lib for universal Java/C#/Python bundling
+          mkdir -p "native-stage/${{ matrix.label }}"
+          cp "target/${{ matrix.target }}/release/libprism_codec."* "native-stage/${{ matrix.label }}/"
 
-      - name: Package SDK (Windows)
+          # C++ / C drop-in library bundle
+          CPP_DIR="dist/prism-cpp-${VER}-${{ matrix.label }}"
+          mkdir -p "$CPP_DIR/include" "$CPP_DIR/lib" "$CPP_DIR/cmake" "$CPP_DIR/bin" "$CPP_DIR/examples"
+          cp include/prism.h include/prism.hpp "$CPP_DIR/include/"
+          cp target/${{ matrix.target }}/release/libprism_codec.* "$CPP_DIR/lib/"
+          cp cmake/PrismCodecConfig.cmake "$CPP_DIR/cmake/"
+          cp target/${{ matrix.target }}/release/prism target/${{ matrix.target }}/release/prism-demo "$CPP_DIR/bin/"
+          cp examples/c_example.c examples/cpp_example.cpp "$CPP_DIR/examples/"
+          cp -r examples/sample_data "$CPP_DIR/examples/"
+          cp README.md CHANGELOG.md LICENSE-MIT LICENSE-APACHE "$CPP_DIR/"
+          tar -C dist -czf "dist/prism-cpp-${VER}-${{ matrix.label }}.tar.gz" "prism-cpp-${VER}-${{ matrix.label }}"
+
+      - name: Package C++ Library & Native Stage (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          VER: ${{ needs.version.outputs.ver }}
         run: |
-          $ver = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
-          $root = "dist/prism-$ver-${{ matrix.label }}-sdk"
-          New-Item -ItemType Directory -Force -Path "$root/bin","$root/lib","$root/include","$root/bindings/python" | Out-Null
-          Copy-Item "target/${{ matrix.target }}/release/prism.exe" "$root/bin/"
-          Copy-Item "target/${{ matrix.target }}/release/prism-demo.exe" "$root/bin/"
-          Copy-Item "target/${{ matrix.target }}/release/prism_codec.dll" "$root/lib/"
-          Copy-Item "target/${{ matrix.target }}/release/prism_codec.dll.lib" "$root/lib/" -ErrorAction SilentlyContinue
-          Copy-Item "target/${{ matrix.target }}/release/prism_codec.lib" "$root/lib/" -ErrorAction SilentlyContinue
-          Copy-Item "include/prism.h" "$root/include/"
-          Copy-Item "bindings/python/prism.py" "$root/bindings/python/"
-          Copy-Item -Recurse examples,demo,docs,README.md,CHANGELOG.md,LICENSE-MIT,LICENSE-APACHE "$root/"
-          Compress-Archive -Force -Path "$root" -DestinationPath "dist/prism-$ver-${{ matrix.label }}-sdk.zip"
+          $ver = $env:VER
+          New-Item -ItemType Directory -Force -Path "native-stage/${{ matrix.label }}" | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/prism_codec.dll" "native-stage/${{ matrix.label }}/"
+
+          $cpp = "dist/prism-cpp-$ver-${{ matrix.label }}"
+          New-Item -ItemType Directory -Force -Path "$cpp/include","$cpp/lib","$cpp/cmake","$cpp/bin","$cpp/examples" | Out-Null
+          Copy-Item include/prism.h,include/prism.hpp "$cpp/include/"
+          Copy-Item "target/${{ matrix.target }}/release/prism_codec.dll" "$cpp/lib/"
+          Copy-Item "target/${{ matrix.target }}/release/prism_codec.dll.lib" "$cpp/lib/" -ErrorAction SilentlyContinue
+          Copy-Item "target/${{ matrix.target }}/release/prism_codec.lib" "$cpp/lib/" -ErrorAction SilentlyContinue
+          Copy-Item cmake/PrismCodecConfig.cmake "$cpp/cmake/"
+          Copy-Item "target/${{ matrix.target }}/release/prism.exe","target/${{ matrix.target }}/release/prism-demo.exe" "$cpp/bin/"
+          Copy-Item examples/c_example.c,examples/cpp_example.cpp "$cpp/examples/"
+          Copy-Item -Recurse examples/sample_data "$cpp/examples/"
+          Copy-Item README.md,CHANGELOG.md,LICENSE-MIT,LICENSE-APACHE "$cpp/"
+          Compress-Archive -Force -Path "$cpp" -DestinationPath "dist/prism-cpp-$ver-${{ matrix.label }}.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: prism-${{ matrix.label }}-sdk
-          path: dist/prism-*-${{ matrix.label }}-sdk.${{ matrix.archive }}
+          name: cpp-${{ matrix.label }}
+          path: dist/prism-cpp-*-${{ matrix.label }}.${{ matrix.archive }}
 
-  publish:
-    name: Upload Multi-OS SDK Assets to Release
-    needs: build-sdk
-    if: startsWith(github.ref, 'refs/tags/v')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.label }}
+          path: native-stage/${{ matrix.label }}/*
+
+  package-and-publish:
+    name: Assemble Universal Rust / Java / C# / Python Libraries & Publish Release
+    needs: [version, build-native]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
       - uses: actions/download-artifact@v4
         with:
+          pattern: native-*
+          path: all-natives
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cpp-*
           path: release-assets
           merge-multiple: true
-      - name: Upload assets to GitHub Release
+
+      - name: Normalize multi-OS native layout & build Universal Java, Python, C#, Rust packages
+        shell: bash
+        env:
+          VER: ${{ needs.version.outputs.ver }}
+        run: |
+          mkdir -p natives/linux-x86_64 natives/windows-x86_64 natives/macos-arm64 natives/macos-x86_64
+          cp all-natives/native-linux-x86_64/libprism_codec.so natives/linux-x86_64/
+          cp all-natives/native-windows-x86_64/prism_codec.dll natives/windows-x86_64/
+          cp all-natives/native-macos-arm64/libprism_codec.dylib natives/macos-arm64/
+          cp all-natives/native-macos-x86_64/libprism_codec.dylib natives/macos-x86_64/
+
+          # 1. Universal Java Fat-Native JAR (Java 8+, Linux/Win/macOS embedded)
+          python3 scripts/build_java_jar.py --version "$VER" --native-dir natives --out-dir release-assets
+          javac -cp "release-assets/prism-codec-${VER}.jar" examples/JavaExample.java -d /tmp
+          java -cp "/tmp:release-assets/prism-codec-${VER}.jar" JavaExample
+
+          # 2. Universal Python Wheel (Linux/Win/macOS embedded)
+          python3 scripts/build_python_wheel.py --version "$VER" --native-dir natives --out-dir release-assets
+          python3 -m pip install --no-deps --target /tmp/py_whl_verify "release-assets/prism_codec-${VER}-py3-none-any.whl"
+          PYTHONPATH=/tmp/py_whl_verify python3 -c "import prism; d=b'hello prism '*200; assert prism.decompress(prism.compress(d,3))==d; print('Wheel OK v'+prism.version())"
+
+          # 3. Universal C# / .NET NuGet Package (.nupkg) + Direct DLL ZIP
+          CS_RUN="bindings/csharp/MinaryHub.Prism/runtimes"
+          mkdir -p "$CS_RUN/linux-x64/native" "$CS_RUN/win-x64/native" "$CS_RUN/osx-arm64/native" "$CS_RUN/osx-x64/native"
+          cp natives/linux-x86_64/libprism_codec.so "$CS_RUN/linux-x64/native/"
+          cp natives/windows-x86_64/prism_codec.dll "$CS_RUN/win-x64/native/"
+          cp natives/macos-arm64/libprism_codec.dylib "$CS_RUN/osx-arm64/native/"
+          cp natives/macos-x86_64/libprism_codec.dylib "$CS_RUN/osx-x64/native/"
+          dotnet pack bindings/csharp/MinaryHub.Prism/MinaryHub.Prism.csproj -c Release -o release-assets
+          dotnet run --project examples/csharp/CSharpExample.csproj -c Release
+
+          # Direct DLL + runtimes ZIP for non-NuGet C# projects
+          CS_ZIP_ROOT="dist/prism-csharp-${VER}"
+          mkdir -p "$CS_ZIP_ROOT"
+          cp bindings/csharp/MinaryHub.Prism/bin/Release/net8.0/MinaryHub.Prism.dll "$CS_ZIP_ROOT/"
+          cp bindings/csharp/MinaryHub.Prism/bin/Release/net8.0/MinaryHub.Prism.xml "$CS_ZIP_ROOT/"
+          cp -r "$CS_RUN" "$CS_ZIP_ROOT/runtimes"
+          cp -r examples/csharp "$CS_ZIP_ROOT/example"
+          cp README.md LICENSE-MIT LICENSE-APACHE "$CS_ZIP_ROOT/"
+          (cd dist && zip -r "../release-assets/prism-csharp-${VER}.zip" "prism-csharp-${VER}")
+
+          # 4. Rust .crate archive
+          cargo package --no-verify --allow-dirty
+          cp "target/package/prism-codec-${VER}.crate" release-assets/
+
+          # 5. Demo & Docs bundle + SHA256SUMS.txt
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+
+      - name: Upload all 5-language library assets to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "PRISM $TAG" --generate-notes
+            gh release create "$TAG" --title "PRISM $TAG — Multi-Language Libraries (C++, Rust, Java, C#, Python)" --generate-notes
           fi
           gh release upload "$TAG" release-assets/* --clobber

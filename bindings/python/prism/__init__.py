@@ -1,13 +1,15 @@
 """
-PRISM Lossless Compression Engine — Zero-Dependency Python SDK (v1.0.0)
-=======================================================================
-Wraps native `libprism_codec` (`libprism_codec.so` / `.dylib` / `prism_codec.dll`) via `ctypes`.
+PRISM Lossless Compression Engine — Python Library (v1.1.0)
+===========================================================
+Zero-dependency Python wrapper around native `libprism_codec` (`ctypes`).
+The official wheel (`prism_codec-1.1.0-py3-none-any.whl`) bundles native binaries
+for Linux x86_64, Windows x86_64, and macOS (Apple Silicon & Intel) inside `prism/_native/`.
 
 Quickstart:
     import prism
 
     raw = b'{"ts":1,"val":42.5}\\n' * 200
-    compressed = prism.compress(raw, level=3)
+    compressed = prism.compress(raw, level=prism.LEVEL_BALANCED)
     restored = prism.decompress(compressed)
     assert restored == raw
 """
@@ -16,11 +18,15 @@ from __future__ import annotations
 
 import ctypes
 import os
+import platform
 import sys
 from pathlib import Path
 from typing import Union
 
+__version__ = "1.1.0"
+
 __all__ = [
+    "__version__",
     "PrismError",
     "LEVEL_FAST",
     "LEVEL_BALANCED",
@@ -28,6 +34,8 @@ __all__ = [
     "version",
     "compress",
     "decompress",
+    "compress_str",
+    "decompress_str",
     "uncompressed_size",
     "compress_file",
     "decompress_file",
@@ -55,12 +63,14 @@ class PrismError(RuntimeError):
         super().__init__(f"[PRISM error {code}] {msg}")
 
 
-def _candidate_lib_names() -> list[str]:
+def _platform_tag_and_lib_names() -> tuple[str, list[str]]:
+    mach = platform.machine().lower()
+    arch = "arm64" if mach in ("arm64", "aarch64") else "x86_64"
     if sys.platform.startswith("win"):
-        return ["prism_codec.dll", "libprism_codec.dll"]
+        return f"windows-{arch}", ["prism_codec.dll", "libprism_codec.dll"]
     if sys.platform == "darwin":
-        return ["libprism_codec.dylib"]
-    return ["libprism_codec.so"]
+        return f"macos-{arch}", ["libprism_codec.dylib"]
+    return f"linux-{arch}", ["libprism_codec.so"]
 
 
 def _find_library() -> Path:
@@ -71,14 +81,16 @@ def _find_library() -> Path:
             return p
 
     here = Path(__file__).resolve().parent
-    names = _candidate_lib_names()
+    plat_tag, names = _platform_tag_and_lib_names()
     search_dirs = [
+        here / "_native" / plat_tag,
+        here / "_native",
         here,
         here / "lib",
         here.parent / "lib",
         here.parent.parent / "lib",
+        here.parent.parent.parent / "target" / "release",
         here.parent.parent / "target" / "release",
-        here.parent.parent / "target" / "debug",
         Path.cwd(),
         Path.cwd() / "lib",
         Path.cwd() / "target" / "release",
@@ -90,8 +102,8 @@ def _find_library() -> Path:
                 return cand
 
     raise FileNotFoundError(
-        "Could not find native PRISM library (libprism_codec.so / .dylib / prism_codec.dll). "
-        "Build with `cargo build --release` or set PRISM_LIB_PATH."
+        f"Could not find native PRISM library for {plat_tag} ({', '.join(names)}). "
+        "Install the official prism_codec wheel, build with `cargo build --release`, or set PRISM_LIB_PATH."
     )
 
 
@@ -136,7 +148,7 @@ def _get_lib() -> ctypes.CDLL:
 
 
 def version() -> str:
-    """Returns the native PRISM library version string (e.g. '1.0.0')."""
+    """Returns the native PRISM library version string (e.g. '1.1.0')."""
     raw = _get_lib().prism_version()
     return raw.decode("utf-8") if raw else "unknown"
 
@@ -180,6 +192,16 @@ def decompress(compressed: Union[bytes, bytearray, memoryview]) -> bytes:
     if n < 0:
         raise PrismError(int(n))
     return dst.raw[:n]
+
+
+def compress_str(text: str, level: int = LEVEL_BALANCED) -> bytes:
+    """Compresses a UTF-8 string losslessly."""
+    return compress(text.encode("utf-8"), level=level)
+
+
+def decompress_str(compressed: Union[bytes, bytearray, memoryview]) -> str:
+    """Decompresses a `.prsm` frame directly into a UTF-8 string."""
+    return decompress(compressed).decode("utf-8")
 
 
 def compress_file(

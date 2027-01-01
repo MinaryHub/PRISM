@@ -1,111 +1,129 @@
-# PRISM Developer SDK Guide (v1.0.0)
+# PRISM 5-Language Developer SDK Guide (v1.1.0)
 
-PRISM ships as a zero-dependency pure-Rust crate with first-class **Rust**, **C/C++ FFI**, **Python**, and **CLI Streaming** interfaces.
+Ready-to-use distributable libraries for **C++**, **Rust**, **Java (Kotlin)**, **C# (.NET)**, and **Python** are published with every GitHub Release (`https://github.com/MinaryHub/PRISM/releases`).
 
 ---
 
-## 1. Rust Crate (`prism_codec`)
+## 1. C++17 & C Library (`prism-cpp-1.1.0-<os>.{tar.gz,zip}`)
 
-### Installation
+### Files Included
+- `include/prism.hpp` — Modern C++17 RAII wrapper (`prism::compress`, `prism::decompress`, `prism::decompress_string`, `prism::Error`)
+- `include/prism.h` — Panic-safe C ABI (`prism_compress`, `prism_decompress`, `prism_uncompressed_size`, `prism_compress_bound`)
+- `lib/libprism_codec.{so,dylib,a}` or `lib/prism_codec.{dll,dll.lib,lib}` — Prebuilt native shared & static libraries
+- `cmake/PrismCodecConfig.cmake` — Imported CMake target `Prism::PrismCodec`
+
+### CMake Integration
+```cmake
+list(APPEND CMAKE_PREFIX_PATH "/path/to/prism-cpp-1.1.0-linux-x86_64/cmake")
+find_package(PrismCodec REQUIRED)
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE Prism::PrismCodec)
+```
+
+### Direct `g++` Build (Linux)
+```bash
+g++ -std=c++17 -O2 examples/cpp_example.cpp -Iinclude -Llib -lprism_codec \
+    -Wl,-rpath,"$PWD/lib" -o prism_cpp_example
+./prism_cpp_example
+```
+
+---
+
+## 2. Rust Crate (`prism-codec-1.1.0.crate` / Git Tag)
+
+### Cargo Dependency
 ```toml
 [dependencies]
-prism-codec = { git = "https://github.com/MinaryHub/PRISM", tag = "v1.0.0" }
+prism-codec = { git = "https://github.com/MinaryHub/PRISM", tag = "v1.1.0" }
 ```
+For air-gapped / offline builds, extract `prism-codec-1.1.0.crate` (`tar -xzf prism-codec-1.1.0.crate`) and reference it via `path = "..."`.
 
-### Core Functions
-| Function | Signature | Purpose |
-|---|---|---|
-| `compress` | `fn compress(input: &[u8], opts: &CompressOptions) -> Vec<u8>` | Multi-core in-memory compression into `.prsm` v2 frame |
-| `decompress` | `fn decompress(data: &[u8]) -> Result<Vec<u8>>` | Multi-core decompression with CRC32 + 64-bit hash verification |
-| `compress_stream` | `fn compress_stream<R: Read, W: Write>(r: &mut R, w: &mut W, opts: &CompressOptions) -> Result<(u64, u64)>` | Bounded-RAM streaming compression (`FLAG_STREAMING`) |
-| `decompress_stream` | `fn decompress_stream<R: Read, W: Write>(r: &mut R, w: &mut W) -> Result<u64>` | Bounded-RAM streaming decompression (handles standard & streaming frames) |
-| `inspect` | `fn inspect(data: &[u8]) -> Result<FrameStats>` | Zero-decompression frame telemetry (winning transforms, backends, CRCs) |
-| `split_into_blocks` | `fn split_into_blocks(input: &[u8], max_block_size: usize) -> Vec<&[u8]>` | Regime-change content block splitter |
-
-### Configuration (`CompressOptions`)
-```rust
-use prism_codec::{CompressOptions, DEFAULT_BLOCK_SIZE};
-
-let opts = CompressOptions {
-    level: 3,                     // 1 (Fast), 3 (Balanced), 9 (Ultra)
-    block_size: DEFAULT_BLOCK_SIZE, // 384 KiB default (min 4 KiB)
-    threads: 0,                   // 0 = auto-detect logical CPU cores
-};
-```
-
-See runnable examples:
-- `examples/basic_memory.rs`
-- `examples/streaming_io.rs`
+### API Summary
+- `prism_codec::compress(input: &[u8], opts: &CompressOptions) -> Vec<u8>`
+- `prism_codec::decompress(data: &[u8]) -> Result<Vec<u8>>`
+- `prism_codec::compress_stream<R: Read, W: Write>(...) -> Result<(u64, u64)>`
+- `prism_codec::decompress_stream<R: Read, W: Write>(...) -> Result<u64>`
+- `prism_codec::inspect(data: &[u8]) -> Result<FrameStats>`
 
 ---
 
-## 2. C / C++ Native Library (`libprism_codec` + `include/prism.h`)
+## 3. Java & Kotlin Universal JAR (`prism-codec-1.1.0.jar`)
 
-Building `cargo build --release` emits:
-- Linux: `target/release/libprism_codec.so` (shared) and `target/release/libprism_codec.a` (static)
-- macOS: `target/release/libprism_codec.dylib` and `target/release/libprism_codec.a`
-- Windows: `target/release/prism_codec.dll` and `target/release/prism_codec.lib`
+A **single universal JAR** (Java 8+ bytecode) with embedded JNI binaries for **Linux x86_64, Windows x86_64, macOS Apple Silicon, and macOS Intel**. No `-Djava.library.path` or external JNI libraries required!
 
-### C API Reference (`include/prism.h`)
-```c
-const char *prism_version(void);
-size_t prism_compress_bound(size_t raw_len);
+### Usage (Java / Kotlin)
+```java
+import com.minaryhub.prism.Prism;
+import com.minaryhub.prism.PrismException;
 
-prism_ssize_t prism_compress(
-    const uint8_t *src, size_t src_len,
-    uint8_t *dst, size_t dst_cap,
-    int level /* 1, 3, or 9 */
-);
+byte[] compressed = Prism.compress(rawBytes, Prism.LEVEL_BALANCED);
+long origSize     = Prism.uncompressedSize(compressed);
+byte[] restored   = Prism.decompress(compressed);
 
-int64_t prism_uncompressed_size(const uint8_t *src, size_t src_len);
-
-prism_ssize_t prism_decompress(
-    const uint8_t *src, size_t src_len,
-    uint8_t *dst, size_t dst_cap
-);
+// UTF-8 String & File helpers
+byte[] sComp      = Prism.compressString("안녕하세요 PRISM", Prism.LEVEL_ULTRA);
+String sRestored  = Prism.decompressString(sComp);
 ```
 
-### Error Codes
-| Constant | Value | Meaning |
-|---|---:|---|
-| `PRISM_ERR_INVALID_ARG` | `-1` | Null pointer or invalid argument |
-| `PRISM_ERR_BUFFER_TOO_SMALL` | `-2` | Output buffer `dst_cap` is smaller than required size |
-| `PRISM_ERR_CORRUPT` | `-3` | Invalid magic, unsupported version, truncated or malformed bitstream |
-| `PRISM_ERR_CHECKSUM` | `-4` | Block CRC32 or frame integrity hash mismatch (data corrupted/tampered) |
-| `PRISM_ERR_INTERNAL` | `-99` | Unexpected internal error (panic safely caught at FFI boundary) |
-
-### Linking Example (Linux)
+### Compile & Run
 ```bash
-gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
-    -Wl,-rpath,"$PWD/target/release" -lm -lpthread -ldl -o prism_c_example
-./prism_c_example
+javac -cp prism-codec-1.1.0.jar examples/JavaExample.java -d /tmp
+java  -cp /tmp:prism-codec-1.1.0.jar JavaExample
+```
+*(Optional override: set `-Dprism.library.path=/path/to/libprism_codec.so` or `PRISM_LIB_PATH`.)*
+
+---
+
+## 4. C# / .NET NuGet Package (`MinaryHub.Prism.1.1.0.nupkg` & `prism-csharp-1.1.0.zip`)
+
+Targets `.NET 8.0+` and bundles `runtimes/{win-x64,linux-x64,osx-arm64,osx-x64}/native/` with automatic `NativeLibrary` resolution.
+
+### Install from Local NuGet Package
+```bash
+# Place MinaryHub.Prism.1.1.0.nupkg in ./local-nuget
+dotnet add package MinaryHub.Prism --version 1.1.0 --source ./local-nuget
+```
+Or unzip `prism-csharp-1.1.0.zip` and directly reference `MinaryHub.Prism.dll` (keeping `runtimes/` next to it).
+
+### Usage
+```csharp
+using MinaryHub.Prism;
+
+byte[] comp = PrismCodec.Compress(rawBytes, PrismLevel.Balanced);
+long orig   = PrismCodec.GetUncompressedSize(comp);
+byte[] raw  = PrismCodec.Decompress(comp);
+
+byte[] sComp = PrismCodec.CompressString("한글 무손실 압축", PrismLevel.Ultra);
+string sRaw  = PrismCodec.DecompressString(sComp);
 ```
 
 ---
 
-## 3. Python SDK (`bindings/python/prism.py`)
+## 5. Python Universal Wheel (`prism_codec-1.1.0-py3-none-any.whl`)
 
-Zero external Python dependencies (`ctypes` standard library only). Automatically searches `PRISM_LIB_PATH`, `./lib/`, and `target/release/` for `libprism_codec`.
+Zero third-party Python dependencies (`ctypes` only). Bundles native binaries for Linux x86_64, Windows x86_64, macOS arm64, and macOS x86_64 inside `prism/_native/`.
 
+### Install & Run
+```bash
+pip install prism_codec-1.1.0-py3-none-any.whl
+```
 ```python
 import prism
 
 print("Native version:", prism.version())
+comp = prism.compress(b"hello world " * 500, level=prism.LEVEL_BALANCED)
+raw  = prism.decompress(comp)
 
-comp = prism.compress(raw_bytes, level=prism.LEVEL_BALANCED)
-orig_size = prism.uncompressed_size(comp)
-restored = prism.decompress(comp)
-
-# File helpers
-raw_sz, comp_sz = prism.compress_file("input.csv", "input.prsm", level=3)
-restored_sz = prism.decompress_file("input.prsm", "restored.csv")
+# UTF-8 string & file helpers
+s_comp = prism.compress_str("한글 UTF-8 무손실 테스트", level=prism.LEVEL_ULTRA)
+s_raw  = prism.decompress_str(s_comp)
+prism.compress_file("input.csv", "input.prsm", level=3)
+prism.decompress_file("input.prsm", "restored.csv")
 ```
-
-Run `python3 examples/python_example.py` to test across all 4 sample datasets.
 
 ---
 
-## 4. CLI Tool (`prism`) & Streaming Pipes
+## 6. CLI Tool (`prism`) & Demo (`prism-demo`)
 
 ```bash
 prism compress   <input|-> <output|-> [-1|-3|-9] [--block-kb <KB>] [--threads <N>]
@@ -113,5 +131,5 @@ prism decompress <input.prsm|-> <output|->
 prism inspect    <input.prsm> [--json]
 prism verify     <input> [-1|-3|-9]
 prism bench      <input>
-prism --version
+prism-demo       [optional-file]
 ```

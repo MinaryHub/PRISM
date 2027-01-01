@@ -18,6 +18,7 @@ pub mod checksum;
 pub mod cm;
 pub mod container;
 pub mod ffi;
+pub mod jni_bridge;
 pub mod lz_rans;
 pub mod rans;
 pub mod transform;

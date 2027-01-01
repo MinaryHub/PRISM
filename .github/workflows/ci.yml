@@ -11,7 +11,7 @@ env:
 
 jobs:
   test:
-    name: Test & SDK Verification (${{ matrix.os }})
+    name: 5-Language Library & SDK CI (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -21,25 +21,65 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
 
-      - name: Run Rust unit, FFI, integration & adversarial tests
+      - name: 1. Rust unit, FFI, JNI & adversarial tests
         run: cargo test --release
 
-      - name: Build CLI, Demo, Native Libraries & Examples
+      - name: 2. Build native libraries, CLI, demo & Rust examples
         run: cargo build --release --lib --bins --examples
 
-      - name: Run Rust examples & Demo binary
+      - name: 3. Run Rust examples & prism-demo
         run: |
           cargo run --release --example basic_memory
           cargo run --release --example streaming_io
           cargo run --release --bin prism-demo
 
-      - name: Compile & run C FFI example (Linux)
+      - name: 4. Compile & run C and C++17 examples (Linux)
         if: runner.os == 'Linux'
         run: |
           gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
             -Wl,-rpath,"$PWD/target/release" -lm -lpthread -ldl -o /tmp/prism_c_example
           /tmp/prism_c_example
+          g++ -std=c++17 -O2 examples/cpp_example.cpp -Iinclude -Ltarget/release -lprism_codec \
+            -Wl,-rpath,"$PWD/target/release" -o /tmp/prism_cpp_example
+          /tmp/prism_cpp_example
 
-      - name: Run Python SDK example
-        run: python3 examples/python_example.py
+      - name: 5. Build & run Java Universal JAR example
+        shell: bash
+        run: |
+          python3 scripts/build_java_jar.py --version 1.1.0 --native-dir target/release --out-dir dist
+          javac -cp dist/prism-codec-1.1.0.jar examples/JavaExample.java -d dist
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            java -cp "dist;dist/prism-codec-1.1.0.jar" JavaExample
+          else
+            java -cp "dist:dist/prism-codec-1.1.0.jar" JavaExample
+          fi
+
+      - name: 6. Build & run C# .NET library example
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            mkdir -p bindings/csharp/MinaryHub.Prism/runtimes/win-x64/native
+            cp target/release/prism_codec.dll bindings/csharp/MinaryHub.Prism/runtimes/win-x64/native/
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            mkdir -p bindings/csharp/MinaryHub.Prism/runtimes/osx-arm64/native bindings/csharp/MinaryHub.Prism/runtimes/osx-x64/native
+            cp target/release/libprism_codec.dylib bindings/csharp/MinaryHub.Prism/runtimes/osx-arm64/native/
+            cp target/release/libprism_codec.dylib bindings/csharp/MinaryHub.Prism/runtimes/osx-x64/native/
+          else
+            mkdir -p bindings/csharp/MinaryHub.Prism/runtimes/linux-x64/native
+            cp target/release/libprism_codec.so bindings/csharp/MinaryHub.Prism/runtimes/linux-x64/native/
+          fi
+          dotnet run --project examples/csharp/CSharpExample.csproj -c Release
+
+      - name: 7. Build & test Python Universal Wheel
+        shell: bash
+        run: |
+          python3 scripts/build_python_wheel.py --version 1.1.0 --native-dir target/release --out-dir dist
+          python3 examples/python_example.py
