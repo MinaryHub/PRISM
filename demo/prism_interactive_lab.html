@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRISM v1.0.0 — 인터랙티브 무손실 압축 체험실</title>
+  <title>PRISM v1.1.0 — 인터랙티브 무손실 압축 체험실</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/prism-icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1020" />
   <style>
     :root {
       --bg: #0b1020;
@@ -15,8 +20,8 @@
       --primary: #5b8cff;
       --accent: #34d399;
       --warn: #fbbf24;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Mono CJK KR", monospace;
+      --sans: "Noto Sans CJK KR", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -35,6 +40,8 @@
     body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--fg); line-height: 1.55; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { width: 46px; height: 46px; border-radius: 11px; flex-shrink: 0; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25); }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); }
     .badge.ok { color: var(--accent); }
@@ -47,6 +54,7 @@
     .panel.active { display: block; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
     .step-num { display: inline-flex; width: 24px; height: 24px; border-radius: 999px; align-items: center; justify-content: center; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; margin-right: 8px; }
     h2 { margin: 0 0 8px; font-size: 16px; }
@@ -76,12 +84,17 @@
     <header>
       <div>
         <div class="badges">
-          <span class="badge">PRISM v1.0.0 · Offline Interactive Lab</span>
+          <span class="badge">PRISM v1.1.0 · Offline Interactive Lab</span>
           <span class="badge ok">100% 무손실 (SHA-256)</span>
           <span class="badge ok">평균 8.11배 압축 (0.986 bpb)</span>
         </div>
-        <h1>PRISM 무손실 압축 인터랙티브 체험실</h1>
-        <p class="sub">인터넷 연결 없이 브라우저에서 바로 실행되는 PRISM 구조 분해 시뮬레이터 &amp; 실측 벤치마크 탐색기</p>
+        <div class="brand-row">
+          <img class="brand-icon" src="../assets/icons/prism-icon.svg" alt="PRISM Icon" width="46" height="46" />
+          <div>
+            <h1>PRISM 무손실 압축 인터랙티브 체험실</h1>
+            <p class="sub">인터넷 연결 없이 브라우저에서 바로 실행되는 PRISM 구조 분해 시뮬레이터 &amp; 실측 벤치마크 탐색기</p>
+          </div>
+        </div>
       </div>
       <div class="tabs">
         <button class="tab active" data-tab="guide">쉬운 앱 설명</button>
@@ -97,7 +110,7 @@
         <p style="font-size:14px;color:var(--fg);">
           <strong>“글자·숫자 하나도 틀리지 않고 100% 원본 그대로 되돌리면서, 일반 ZIP(gzip)보다 절반 이하 크기, 최고급 xz보다 37% 더 작게 줄여주는 똑똑한 압축 엔진”</strong>
         </p>
-        <p>Rust · C/C++ FFI · Python SDK · CLI 도구(`prism`, `prism-demo`)를 모두 제공하며 외부 의존성이 0개입니다.</p>
+        <p>C++17 · Rust · Java (Kotlin) · C# (.NET) · Python 5개 언어 단일 배포 라이브러리와 CLI 도구(<code>prism</code>, <code>prism-demo</code>)를 모두 제공하며 외부 의존성이 0개입니다.</p>
       </div>
       <div class="grid-3">
         <div class="card">
@@ -114,11 +127,13 @@
         </div>
       </div>
       <div class="card">
-        <h3>개발자 3초 시작하기 (Rust · C · Python)</h3>
-        <div class="grid-3">
-          <div class="stream-box"><strong>Rust</strong><br>let c = prism_codec::compress(&amp;raw, &amp;CompressOptions::with_level(3));<br>let r = prism_codec::decompress(&amp;c)?;</div>
-          <div class="stream-box"><strong>C / C++ (prism.h)</strong><br>prism_compress(src, len, dst, cap, 3);<br>prism_decompress(dst, clen, out, orig);</div>
-          <div class="stream-box"><strong>Python (prism.py)</strong><br>import prism<br>c = prism.compress(raw, level=3)<br>r = prism.decompress(c)</div>
+        <h3>5개 언어 개발자 3초 시작하기 (C++17 · Rust · Java · C# · Python)</h3>
+        <div class="grid-5">
+          <div class="stream-box" style="margin-bottom:0"><strong>C++17 (prism.hpp)</strong><br>auto c = prism::compress(raw, Level::Balanced);<br>auto r = prism::decompress(c);</div>
+          <div class="stream-box" style="margin-bottom:0"><strong>Rust (prism_codec)</strong><br>let c = prism_codec::compress(raw, &amp;opts);<br>let r = prism_codec::decompress(&amp;c)?;</div>
+          <div class="stream-box" style="margin-bottom:0"><strong>Java / Kotlin (.jar)</strong><br>byte[] c = Prism.compress(raw, 3);<br>byte[] r = Prism.decompress(c);</div>
+          <div class="stream-box" style="margin-bottom:0"><strong>C# / .NET (.nupkg)</strong><br>var c = PrismCodec.Compress(raw, Balanced);<br>var r = PrismCodec.Decompress(c);</div>
+          <div class="stream-box" style="margin-bottom:0"><strong>Python (.whl)</strong><br>c = prism.compress(raw, level=3)<br>r = prism.decompress(c)</div>
         </div>
       </div>
     </section>
@@ -289,9 +304,18 @@
     const labInput = document.getElementById('lab-input');
     labInput.value = PRESETS.csv;
     labInput.addEventListener('input', analyzeInput);
-    document.getElementById('preset-csv').addEventListener('click', () => { labInput.value = PRESETS.csv; analyzeInput(); });
-    document.getElementById('preset-json').addEventListener('click', () => { labInput.value = PRESETS.json; analyzeInput(); });
-    document.getElementById('preset-log').addEventListener('click', () => { labInput.value = PRESETS.log; analyzeInput(); });
+    const presetBtns = [
+      ['preset-csv', 'csv'],
+      ['preset-json', 'json'],
+      ['preset-log', 'log']
+    ];
+    presetBtns.forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('click', () => {
+        presetBtns.forEach(([bid]) => document.getElementById(bid).classList.toggle('primary', bid === id));
+        labInput.value = PRESETS[key];
+        analyzeInput();
+      });
+    });
     analyzeInput();
 
     // Benchmarks

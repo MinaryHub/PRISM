@@ -17,10 +17,12 @@
     <RepositoryUrl>https://github.com/MinaryHub/PRISM</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon-128.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="../../../README.md" Pack="true" PackagePath="\" />
+    <None Include="../../../assets/icons/icon-128.png" Pack="true" PackagePath="\" />
     <!-- Bundle multi-OS native binaries when staged under runtimes/<rid>/native/ -->
     <Content Include="runtimes\**\*" Condition="Exists('runtimes')" Pack="true" PackagePath="runtimes" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

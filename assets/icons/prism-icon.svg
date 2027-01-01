@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Deep obsidian navy container gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D1E" />
+      <stop offset="52%" stop-color="#0F1D3F" />
+      <stop offset="100%" stop-color="#142954" />
+    </linearGradient>
+
+    <!-- Ambient crystal aura -->
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
+      <stop offset="48%" stop-color="#34D399" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle top-left rim sheen -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.36" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.28" />
+    </linearGradient>
+
+    <!-- Incoming raw data beam -->
+    <linearGradient id="inBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.08" />
+      <stop offset="35%" stop-color="#E0F2FE" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+    </linearGradient>
+
+    <!-- 4 refracted homogeneous substreams -->
+    <linearGradient id="ray1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="ray2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="ray3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="ray4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4B5FD" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+
+    <!-- 3D Glass Prism Facets -->
+    <linearGradient id="facetLeft" x1="20%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.92" />
+      <stop offset="32%" stop-color="#60A5FA" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="facetRight" x1="15%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.52" />
+    </linearGradient>
+    <linearGradient id="facetBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.78" />
+      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="prismStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#7DD3FC" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.92" />
+    </linearGradient>
+
+    <!-- Soft optical glow filter -->
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="softGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feGaussianBlur stdDeviation="20" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="iconClip">
+      <rect x="32" y="32" width="960" height="960" rx="220" />
+    </clipPath>
+  </defs>
+
+  <!-- Squircle Container -->
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bgGrad)" />
+
+  <g clip-path="url(#iconClip)">
+    <!-- Subtle precision grid accents -->
+    <g stroke="#94A3B8" stroke-opacity="0.06" stroke-width="2">
+      <line x1="256" y1="32" x2="256" y2="992" />
+      <line x1="512" y1="32" x2="512" y2="992" />
+      <line x1="768" y1="32" x2="768" y2="992" />
+      <line x1="32" y1="256" x2="992" y2="256" />
+      <line x1="32" y1="512" x2="992" y2="512" />
+      <line x1="32" y1="768" x2="992" y2="768" />
+    </g>
+
+    <!-- Radial core aura -->
+    <circle cx="512" cy="512" r="420" fill="url(#coreGlow)" />
+
+    <!-- Incoming raw data beam (left -> prism left face) -->
+    <g filter="url(#glow)">
+      <line x1="108" y1="538" x2="404" y2="482" stroke="url(#inBeam)" stroke-width="26" stroke-linecap="round" />
+    </g>
+    <!-- Crisp inner core of incoming beam + discrete bit-pulse accents -->
+    <line x1="132" y1="533" x2="404" y2="482" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-opacity="0.95" />
+    <circle cx="176" cy="525" r="10" fill="#E0F2FE" fill-opacity="0.95" />
+    <circle cx="242" cy="512" r="11" fill="#FFFFFF" fill-opacity="0.98" />
+
+    <!-- 4 Refracted homogeneous substreams (prism right face -> right) -->
+    <g filter="url(#glow)" stroke-linecap="round">
+      <line x1="598" y1="444" x2="862" y2="338" stroke="url(#ray1)" stroke-width="22" />
+      <line x1="622" y1="486" x2="884" y2="448" stroke="url(#ray2)" stroke-width="22" />
+      <line x1="646" y1="532" x2="884" y2="564" stroke="url(#ray3)" stroke-width="22" />
+      <line x1="670" y1="578" x2="862" y2="682" stroke="url(#ray4)" stroke-width="22" />
+    </g>
+    <!-- Crisp bright center filaments + clean terminal nodes -->
+    <g stroke-linecap="round" stroke-opacity="0.9">
+      <line x1="600" y1="444" x2="862" y2="338" stroke="#DBEAFE" stroke-width="6" />
+      <line x1="624" y1="486" x2="884" y2="448" stroke="#E0F2FE" stroke-width="6" />
+      <line x1="648" y1="532" x2="884" y2="564" stroke="#D1FAE5" stroke-width="6" />
+      <line x1="672" y1="578" x2="862" y2="682" stroke="#EDE9FE" stroke-width="6" />
+    </g>
+    <circle cx="862" cy="338" r="16" fill="#60A5FA" stroke="#EFF6FF" stroke-width="5" />
+    <circle cx="884" cy="448" r="16" fill="#38BDF8" stroke="#F0F9FF" stroke-width="5" />
+    <circle cx="884" cy="564" r="16" fill="#34D399" stroke="#ECFDF5" stroke-width="5" />
+    <circle cx="862" cy="682" r="16" fill="#A78BFA" stroke="#F5F3FF" stroke-width="5" />
+
+    <!-- Internal refracted dispersion fan inside glass prism -->
+    <polygon points="402,482 598,444 670,578" fill="#E0F2FE" fill-opacity="0.24" />
+    <polygon points="402,482 622,486 646,532" fill="#FFFFFF" fill-opacity="0.34" />
+
+    <!-- 3D Faceted Equilateral Glass Prism -->
+    <!-- Drop shadow under prism -->
+    <polygon points="512,216 254,752 770,752" fill="#020617" fill-opacity="0.45" transform="translate(0, 22)" filter="url(#softGlow)" />
+
+    <!-- Left lit facet -->
+    <polygon points="512,204 256,742 512,626" fill="url(#facetLeft)" />
+    <!-- Right refracting facet -->
+    <polygon points="512,204 768,742 512,626" fill="url(#facetRight)" />
+    <!-- Bottom structural facet -->
+    <polygon points="256,742 768,742 512,626" fill="url(#facetBase)" />
+
+    <!-- Specular highlight triangle near apex -->
+    <polygon points="512,224 410,456 512,414" fill="#FFFFFF" fill-opacity="0.24" />
+
+    <!-- Internal structural ridge lines -->
+    <line x1="512" y1="204" x2="512" y2="626" stroke="#E0F2FE" stroke-width="7" stroke-opacity="0.72" />
+    <line x1="256" y1="742" x2="512" y2="626" stroke="#93C5FD" stroke-width="5" stroke-opacity="0.58" />
+    <line x1="768" y1="742" x2="512" y2="626" stroke="#6EE7B7" stroke-width="5" stroke-opacity="0.58" />
+
+    <!-- Crisp outer prism edge -->
+    <polygon points="512,204 256,742 768,742" fill="none" stroke="url(#prismStroke)" stroke-width="14" stroke-linejoin="round" />
+
+    <!-- Apex specular sparkle -->
+    <circle cx="512" cy="204" r="11" fill="#FFFFFF" filter="url(#glow)" />
+  </g>
+
+  <!-- Subtle inner border rim -->
+  <rect x="36" y="36" width="952" height="952" rx="216" fill="none" stroke="url(#borderGrad)" stroke-width="8" />
+</svg>

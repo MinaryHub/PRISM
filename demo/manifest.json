@@ -1,0 +1,68 @@
+{
+  "name": "PRISM 무손실 압축 인터랙티브 체험실",
+  "short_name": "PRISM",
+  "description": "원본 100% 비트 일치 무손실 고압축 엔진 PRISM의 실시간 구조 분해(ASTD) 시뮬레이터 및 7종 벤치마크 탐색기",
+  "lang": "ko",
+  "start_url": "./prism_interactive_lab.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icons/prism-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "../assets/screenshots/01-overview-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "PRISM 개요 및 5개 언어 개발자 SDK 빠른 시작"
+    },
+    {
+      "src": "../assets/screenshots/02-live-decomposition-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "실시간 ASTD 구조 분해 시뮬레이터 (CSV · JSON · 로그)"
+    },
+    {
+      "src": "../assets/screenshots/03-benchmarks-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "7종 데이터셋 실측 벤치마크 비교 (SHA-256 100% 검증)"
+    },
+    {
+      "src": "../assets/screenshots/mobile-01-lab-1080x1920.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "모바일 실시간 NDJSON 구조 분해 체험"
+    },
+    {
+      "src": "../assets/screenshots/mobile-02-benchmarks-1080x1920.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "모바일 7종 벤치마크 탐색기"
+    }
+  ]
+}

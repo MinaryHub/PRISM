@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/icons/icon-128.png" alt="PRISM App Icon" width="88" height="88" />
+</p>
+
 # PRISM v1.1.0 — 5개 언어 개발자 라이브러리 & 차세대 무손실 압축 엔진
 
 > **C++ · Rust · Java (Kotlin) · C# (.NET) · Python** — 바로 가져다 쓰는 단일 배포 라이브러리 파일 제공
@@ -92,9 +96,26 @@ restored   = prism.decompress(compressed)
 
 ---
 
+## 앱 아이콘 & 앱 등록용 스크린샷 (`assets/`)
+
+App Store · Google Play · Microsoft Store · Chrome Web Store · PWA · NuGet · GitHub 등록에 바로 사용할 수 있는 아이콘 세트와 불투명 RGB 스토어 스크린샷을 포함하고 있습니다. 전체 규격과 복사용 스토어 등록 문구는 **[스토어 등록 가이드 (`assets/STORE_LISTING_KO.md`)](assets/STORE_LISTING_KO.md)** 를 참고하세요.
+
+| 01. 개요 & 5개 언어 SDK (`1920×1080`) | 02. 실시간 ASTD 구조 분해 (`1920×1080`) |
+|---|---|
+| ![PRISM Overview](assets/screenshots/01-overview-1920x1080.png) | ![PRISM Live Decomposition](assets/screenshots/02-live-decomposition-1920x1080.png) |
+| **03. 7종 실측 벤치마크 (`1920×1080`)** | **04. 5개 언어 SDK & CLI (`1920×1080`)** |
+| ![PRISM Benchmarks](assets/screenshots/03-benchmarks-1920x1080.png) | ![PRISM SDK & CLI](assets/screenshots/04-sdk-and-cli-1920x1080.png) |
+
+- **아이콘 세트 (`assets/icons/`)**: 마스터 벡터(`prism-icon.svg`), 다중 해상도 PNG(`16px~1024px`), Windows 멀티 아이콘(`prism.ico`), 스토어 심사 기준 불투명 RGB 아이콘(`store-icon-1024-opaque.png`, `store-icon-512-opaque.png`, `apple-touch-icon.png`)
+- **모바일 & 스토어 배너 (`assets/screenshots/`)**: 모바일 9:16 스크린샷 2종(`mobile-01-lab-1080x1920.png`, `mobile-02-benchmarks-1080x1920.png`), Google Play 그래픽 이미지(`feature-graphic-1024x500.png`), GitHub 소셜 프리뷰(`social-preview-1280x640.png`)
+- **PWA 매니페스트**: [`demo/manifest.json`](demo/manifest.json)
+
+---
+
 ## 상세 문서 & 데모
 - [쉬운 사용자 설명서 (`docs/USER_GUIDE_KO.md`)](docs/USER_GUIDE_KO.md)
 - [5개 언어 개발자 SDK 가이드 (`docs/DEVELOPER_GUIDE.md`)](docs/DEVELOPER_GUIDE.md)
+- [앱 등록용 아이콘·스크린샷·문구 가이드 (`assets/STORE_LISTING_KO.md`)](assets/STORE_LISTING_KO.md)
 - [알고리즘 수학적 원리 & `.prsm` v2 명세 (`docs/ALGORITHM_AND_FORMAT.md`)](docs/ALGORITHM_AND_FORMAT.md)
 - [변경 이력 (`CHANGELOG.md`)](CHANGELOG.md)
 - 데모 프로그램: 터미널 쇼케이스 `prism-demo` 및 오프라인 브라우저 체험실 [`demo/prism_interactive_lab.html`](demo/prism_interactive_lab.html)

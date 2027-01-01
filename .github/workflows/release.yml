@@ -194,7 +194,8 @@ jobs:
           cargo package --no-verify --allow-dirty
           cp "target/package/prism-codec-${VER}.crate" release-assets/
 
-          # 5. Demo & Docs bundle + SHA256SUMS.txt
+          # 5. Store Branding & Screenshots bundle + SHA256SUMS.txt
+          zip -r "release-assets/prism-store-assets-${VER}.zip" assets/
           (cd release-assets && sha256sum * > SHA256SUMS.txt)
           ls -lh release-assets
 
