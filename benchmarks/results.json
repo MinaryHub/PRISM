@@ -1,0 +1,1117 @@
+{
+  "generated_at": "2026-12-31 22:57:15 UTC",
+  "codecs": [
+    "gzip-9",
+    "zstd-3",
+    "zstd-19",
+    "bzip2-9",
+    "brotli-11",
+    "xz-9",
+    "prism-1",
+    "prism-3",
+    "prism-9"
+  ],
+  "datasets": [
+    {
+      "file": "telemetry_api.json",
+      "label": "API Telemetry (NDJSON)",
+      "category": "Structured JSON",
+      "original_size": 303068,
+      "sha256": "e0b636c211cbaf29e9849d4da9f6a54b23a25613dc297dccabd8ef712f8a272a",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 32269,
+          "ratio": 9.3919,
+          "bpb": 0.8518,
+          "comp_time_s": 0.0179,
+          "decomp_time_s": 0.0012,
+          "comp_mb_s": 16.14,
+          "decomp_mb_s": 250.99,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 40600,
+          "ratio": 7.4647,
+          "bpb": 1.0717,
+          "comp_time_s": 0.0024,
+          "decomp_time_s": 0.0006,
+          "comp_mb_s": 118.48,
+          "decomp_mb_s": 504.72,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 25319,
+          "ratio": 11.97,
+          "bpb": 0.6683,
+          "comp_time_s": 0.2284,
+          "decomp_time_s": 0.0003,
+          "comp_mb_s": 1.27,
+          "decomp_mb_s": 892.74,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 21879,
+          "ratio": 13.852,
+          "bpb": 0.5775,
+          "comp_time_s": 0.0426,
+          "decomp_time_s": 0.0069,
+          "comp_mb_s": 6.78,
+          "decomp_mb_s": 42.0,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 23213,
+          "ratio": 13.056,
+          "bpb": 0.6127,
+          "comp_time_s": 0.8904,
+          "decomp_time_s": 0.0009,
+          "comp_mb_s": 0.32,
+          "decomp_mb_s": 313.57,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 25520,
+          "ratio": 11.8757,
+          "bpb": 0.6736,
+          "comp_time_s": 0.1584,
+          "decomp_time_s": 0.0031,
+          "comp_mb_s": 1.82,
+          "decomp_mb_s": 94.57,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 11590,
+          "ratio": 26.1491,
+          "bpb": 0.3059,
+          "comp_time_s": 0.0898,
+          "decomp_time_s": 0.0081,
+          "comp_mb_s": 3.22,
+          "decomp_mb_s": 35.74,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 303068,
+              "compressed_size": 11548,
+              "transform": "SkeletonColumnar",
+              "backend": "LZ-rANS",
+              "streams": 14,
+              "crc32": "2974ec25"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 8715,
+          "ratio": 34.7754,
+          "bpb": 0.23,
+          "comp_time_s": 0.1831,
+          "decomp_time_s": 0.0409,
+          "comp_mb_s": 1.58,
+          "decomp_mb_s": 7.07,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 303068,
+              "compressed_size": 8673,
+              "transform": "SkeletonColumnar",
+              "backend": "CM-ARC-Lite",
+              "streams": 14,
+              "crc32": "2974ec25"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 8665,
+          "ratio": 34.9761,
+          "bpb": 0.2287,
+          "comp_time_s": 0.2692,
+          "decomp_time_s": 0.0644,
+          "comp_mb_s": 1.07,
+          "decomp_mb_s": 4.49,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 303068,
+              "compressed_size": 8623,
+              "transform": "SkeletonColumnar",
+              "backend": "CM-ARC-Ultra",
+              "streams": 14,
+              "crc32": "2974ec25"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "server_access.log",
+      "label": "Nginx Access Logs",
+      "category": "Structured Log",
+      "original_size": 242578,
+      "sha256": "25d17bbd9ff2546c7f931dc8a22d704af088efd42597eb88c027f5d1cdd7cc97",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 24226,
+          "ratio": 10.0131,
+          "bpb": 0.799,
+          "comp_time_s": 0.0129,
+          "decomp_time_s": 0.0006,
+          "comp_mb_s": 17.94,
+          "decomp_mb_s": 390.19,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 30728,
+          "ratio": 7.8944,
+          "bpb": 1.0134,
+          "comp_time_s": 0.0013,
+          "decomp_time_s": 0.0004,
+          "comp_mb_s": 177.52,
+          "decomp_mb_s": 515.22,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 21401,
+          "ratio": 11.3349,
+          "bpb": 0.7058,
+          "comp_time_s": 0.1737,
+          "decomp_time_s": 0.0003,
+          "comp_mb_s": 1.33,
+          "decomp_mb_s": 767.18,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 15426,
+          "ratio": 15.7253,
+          "bpb": 0.5087,
+          "comp_time_s": 0.0329,
+          "decomp_time_s": 0.0051,
+          "comp_mb_s": 7.03,
+          "decomp_mb_s": 45.42,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 20330,
+          "ratio": 11.932,
+          "bpb": 0.6705,
+          "comp_time_s": 0.6252,
+          "decomp_time_s": 0.0006,
+          "comp_mb_s": 0.37,
+          "decomp_mb_s": 361.98,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 20528,
+          "ratio": 11.8169,
+          "bpb": 0.677,
+          "comp_time_s": 0.16,
+          "decomp_time_s": 0.0022,
+          "comp_mb_s": 1.45,
+          "decomp_mb_s": 103.79,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 14479,
+          "ratio": 16.7538,
+          "bpb": 0.4775,
+          "comp_time_s": 0.0507,
+          "decomp_time_s": 0.0089,
+          "comp_mb_s": 4.56,
+          "decomp_mb_s": 25.97,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 242578,
+              "compressed_size": 14437,
+              "transform": "RecordColumnar",
+              "backend": "LZ-rANS",
+              "streams": 12,
+              "crc32": "f24bec8b"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 11697,
+          "ratio": 20.7385,
+          "bpb": 0.3858,
+          "comp_time_s": 0.1313,
+          "decomp_time_s": 0.0453,
+          "comp_mb_s": 1.76,
+          "decomp_mb_s": 5.11,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 242578,
+              "compressed_size": 11655,
+              "transform": "RecordColumnar",
+              "backend": "CM-ARC-Lite",
+              "streams": 12,
+              "crc32": "f24bec8b"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 11481,
+          "ratio": 21.1286,
+          "bpb": 0.3786,
+          "comp_time_s": 0.1894,
+          "decomp_time_s": 0.0672,
+          "comp_mb_s": 1.22,
+          "decomp_mb_s": 3.44,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 242578,
+              "compressed_size": 11439,
+              "transform": "RecordColumnar",
+              "backend": "CM-ARC-Ultra",
+              "streams": 12,
+              "crc32": "f24bec8b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "iot_timeseries.csv",
+      "label": "IoT Sensor Time-Series",
+      "category": "Tabular CSV",
+      "original_size": 274258,
+      "sha256": "a9d4d955977724d407dfe0dfa0d6eab59ebf4552f2e86c3e6fc4c52d1b60d9d5",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 45338,
+          "ratio": 6.0492,
+          "bpb": 1.3225,
+          "comp_time_s": 0.0366,
+          "decomp_time_s": 0.0009,
+          "comp_mb_s": 7.15,
+          "decomp_mb_s": 275.41,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 49598,
+          "ratio": 5.5296,
+          "bpb": 1.4468,
+          "comp_time_s": 0.0019,
+          "decomp_time_s": 0.0007,
+          "comp_mb_s": 134.44,
+          "decomp_mb_s": 385.12,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 36409,
+          "ratio": 7.5327,
+          "bpb": 1.062,
+          "comp_time_s": 0.1512,
+          "decomp_time_s": 0.0006,
+          "comp_mb_s": 1.73,
+          "decomp_mb_s": 428.31,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 33164,
+          "ratio": 8.2698,
+          "bpb": 0.9674,
+          "comp_time_s": 0.0297,
+          "decomp_time_s": 0.0078,
+          "comp_mb_s": 8.8,
+          "decomp_mb_s": 33.57,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 30516,
+          "ratio": 8.9874,
+          "bpb": 0.8901,
+          "comp_time_s": 0.782,
+          "decomp_time_s": 0.0011,
+          "comp_mb_s": 0.33,
+          "decomp_mb_s": 240.42,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 28644,
+          "ratio": 9.5747,
+          "bpb": 0.8355,
+          "comp_time_s": 0.2202,
+          "decomp_time_s": 0.0043,
+          "comp_mb_s": 1.19,
+          "decomp_mb_s": 60.75,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 7005,
+          "ratio": 39.1517,
+          "bpb": 0.2043,
+          "comp_time_s": 0.0899,
+          "decomp_time_s": 0.0107,
+          "comp_mb_s": 2.91,
+          "decomp_mb_s": 24.45,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 274258,
+              "compressed_size": 6963,
+              "transform": "RecordColumnar",
+              "backend": "LZ-rANS",
+              "streams": 12,
+              "crc32": "79e37fba"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 6739,
+          "ratio": 40.6971,
+          "bpb": 0.1966,
+          "comp_time_s": 0.1947,
+          "decomp_time_s": 0.0649,
+          "comp_mb_s": 1.34,
+          "decomp_mb_s": 4.03,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 274258,
+              "compressed_size": 6697,
+              "transform": "RecordColumnar",
+              "backend": "CM-ARC-Lite",
+              "streams": 12,
+              "crc32": "79e37fba"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 6711,
+          "ratio": 40.8669,
+          "bpb": 0.1958,
+          "comp_time_s": 0.2715,
+          "decomp_time_s": 0.0904,
+          "comp_mb_s": 0.96,
+          "decomp_mb_s": 2.89,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 274258,
+              "compressed_size": 6669,
+              "transform": "RecordColumnar",
+              "backend": "CM-ARC-Ultra",
+              "streams": 12,
+              "crc32": "79e37fba"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "source_code.src",
+      "label": "Rust + Python Source Code",
+      "category": "Source Code",
+      "original_size": 285000,
+      "sha256": "baadafcc79b0988a0b85216da6bd9be3c8ec6f798b35b3231073967f2a7b87fa",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 64961,
+          "ratio": 4.3872,
+          "bpb": 1.8235,
+          "comp_time_s": 0.0702,
+          "decomp_time_s": 0.0013,
+          "comp_mb_s": 3.87,
+          "decomp_mb_s": 214.82,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 70141,
+          "ratio": 4.0632,
+          "bpb": 1.9689,
+          "comp_time_s": 0.0034,
+          "decomp_time_s": 0.0009,
+          "comp_mb_s": 79.48,
+          "decomp_mb_s": 301.59,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 57369,
+          "ratio": 4.9678,
+          "bpb": 1.6104,
+          "comp_time_s": 0.1512,
+          "decomp_time_s": 0.0005,
+          "comp_mb_s": 1.8,
+          "decomp_mb_s": 496.38,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 55613,
+          "ratio": 5.1247,
+          "bpb": 1.5611,
+          "comp_time_s": 0.0245,
+          "decomp_time_s": 0.0088,
+          "comp_mb_s": 11.12,
+          "decomp_mb_s": 31.03,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 54650,
+          "ratio": 5.215,
+          "bpb": 1.534,
+          "comp_time_s": 0.7681,
+          "decomp_time_s": 0.0017,
+          "comp_mb_s": 0.35,
+          "decomp_mb_s": 161.03,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 56020,
+          "ratio": 5.0875,
+          "bpb": 1.5725,
+          "comp_time_s": 0.1845,
+          "decomp_time_s": 0.0057,
+          "comp_mb_s": 1.47,
+          "decomp_mb_s": 47.85,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 61971,
+          "ratio": 4.5989,
+          "bpb": 1.7395,
+          "comp_time_s": 0.1782,
+          "decomp_time_s": 0.0087,
+          "comp_mb_s": 1.53,
+          "decomp_mb_s": 31.37,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 285000,
+              "compressed_size": 61929,
+              "transform": "LexDict",
+              "backend": "LZ-rANS",
+              "streams": 2,
+              "crc32": "ca9e14ba"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 48962,
+          "ratio": 5.8208,
+          "bpb": 1.3744,
+          "comp_time_s": 0.419,
+          "decomp_time_s": 0.2515,
+          "comp_mb_s": 0.65,
+          "decomp_mb_s": 1.08,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 285000,
+              "compressed_size": 48920,
+              "transform": "LexDict",
+              "backend": "CM-ARC-Lite",
+              "streams": 2,
+              "crc32": "ca9e14ba"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 47342,
+          "ratio": 6.02,
+          "bpb": 1.3289,
+          "comp_time_s": 1.1796,
+          "decomp_time_s": 0.6131,
+          "comp_mb_s": 0.23,
+          "decomp_mb_s": 0.44,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 285000,
+              "compressed_size": 47300,
+              "transform": "Raw",
+              "backend": "CM-ARC-Ultra",
+              "streams": 1,
+              "crc32": "ca9e14ba"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "multilingual_docs.md",
+      "label": "Korean + English Docs",
+      "category": "Multilingual Text",
+      "original_size": 65672,
+      "sha256": "0f6f37f161b559b97c9f0058d9be1de87143fb890edd1e0f89180ffb4a642bb8",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 3491,
+          "ratio": 18.8118,
+          "bpb": 0.4253,
+          "comp_time_s": 0.0007,
+          "decomp_time_s": 0.0001,
+          "comp_mb_s": 85.56,
+          "decomp_mb_s": 596.44,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 3480,
+          "ratio": 18.8713,
+          "bpb": 0.4239,
+          "comp_time_s": 0.0003,
+          "decomp_time_s": 0.0009,
+          "comp_mb_s": 197.8,
+          "decomp_mb_s": 73.54,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 2937,
+          "ratio": 22.3602,
+          "bpb": 0.3578,
+          "comp_time_s": 0.0493,
+          "decomp_time_s": 0.0001,
+          "comp_mb_s": 1.27,
+          "decomp_mb_s": 545.14,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 4008,
+          "ratio": 16.3852,
+          "bpb": 0.4882,
+          "comp_time_s": 0.0074,
+          "decomp_time_s": 0.0016,
+          "comp_mb_s": 8.42,
+          "decomp_mb_s": 38.85,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 2588,
+          "ratio": 25.3756,
+          "bpb": 0.3153,
+          "comp_time_s": 0.1064,
+          "decomp_time_s": 0.0002,
+          "comp_mb_s": 0.59,
+          "decomp_mb_s": 334.84,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 2944,
+          "ratio": 22.3071,
+          "bpb": 0.3586,
+          "comp_time_s": 0.0725,
+          "decomp_time_s": 0.0004,
+          "comp_mb_s": 0.86,
+          "decomp_mb_s": 155.31,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 3602,
+          "ratio": 18.2321,
+          "bpb": 0.4388,
+          "comp_time_s": 0.0253,
+          "decomp_time_s": 0.0054,
+          "comp_mb_s": 2.48,
+          "decomp_mb_s": 11.52,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 65672,
+              "compressed_size": 3560,
+              "transform": "Raw",
+              "backend": "LZ-rANS",
+              "streams": 1,
+              "crc32": "a535a2da"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 2460,
+          "ratio": 26.6959,
+          "bpb": 0.2997,
+          "comp_time_s": 0.1016,
+          "decomp_time_s": 0.0871,
+          "comp_mb_s": 0.62,
+          "decomp_mb_s": 0.72,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 65672,
+              "compressed_size": 2418,
+              "transform": "Raw",
+              "backend": "CM-ARC-Lite",
+              "streams": 1,
+              "crc32": "a535a2da"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 2310,
+          "ratio": 28.4294,
+          "bpb": 0.2814,
+          "comp_time_s": 0.2333,
+          "decomp_time_s": 0.1539,
+          "comp_mb_s": 0.27,
+          "decomp_mb_s": 0.41,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 65672,
+              "compressed_size": 2268,
+              "transform": "Raw",
+              "backend": "CM-ARC-Ultra",
+              "streams": 1,
+              "crc32": "a535a2da"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "scientific_binary.bin",
+      "label": "Float32 Tensor + ELF",
+      "category": "Structured Binary",
+      "original_size": 240000,
+      "sha256": "717f61095c2c67653092a004e2e97cc1f33cd2fb19ac36635dea8938d8bba904",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 186783,
+          "ratio": 1.2849,
+          "bpb": 6.2261,
+          "comp_time_s": 0.0355,
+          "decomp_time_s": 0.0017,
+          "comp_mb_s": 6.45,
+          "decomp_mb_s": 134.92,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 192099,
+          "ratio": 1.2494,
+          "bpb": 6.4033,
+          "comp_time_s": 0.0016,
+          "decomp_time_s": 0.0005,
+          "comp_mb_s": 146.63,
+          "decomp_mb_s": 428.1,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 183855,
+          "ratio": 1.3054,
+          "bpb": 6.1285,
+          "comp_time_s": 0.0548,
+          "decomp_time_s": 0.0007,
+          "comp_mb_s": 4.18,
+          "decomp_mb_s": 348.65,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 195689,
+          "ratio": 1.2264,
+          "bpb": 6.523,
+          "comp_time_s": 0.0291,
+          "decomp_time_s": 0.0177,
+          "comp_mb_s": 7.86,
+          "decomp_mb_s": 12.94,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 179208,
+          "ratio": 1.3392,
+          "bpb": 5.9736,
+          "comp_time_s": 1.8165,
+          "decomp_time_s": 0.004,
+          "comp_mb_s": 0.13,
+          "decomp_mb_s": 57.71,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 142628,
+          "ratio": 1.6827,
+          "bpb": 4.7543,
+          "comp_time_s": 0.1533,
+          "decomp_time_s": 0.0156,
+          "comp_mb_s": 1.49,
+          "decomp_mb_s": 14.68,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 103279,
+          "ratio": 2.3238,
+          "bpb": 3.4426,
+          "comp_time_s": 0.1796,
+          "decomp_time_s": 0.0076,
+          "comp_mb_s": 1.27,
+          "decomp_mb_s": 30.04,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 163840,
+              "compressed_size": 63500,
+              "transform": "Float32Pred4",
+              "backend": "LZ-rANS",
+              "streams": 5,
+              "crc32": "d5c5498f"
+            },
+            {
+              "index": 1,
+              "raw_size": 76160,
+              "compressed_size": 39721,
+              "transform": "X86Bcj",
+              "backend": "LZ-rANS",
+              "streams": 1,
+              "crc32": "e938c001"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 97292,
+          "ratio": 2.4668,
+          "bpb": 3.2431,
+          "comp_time_s": 0.4127,
+          "decomp_time_s": 0.2635,
+          "comp_mb_s": 0.55,
+          "decomp_mb_s": 0.87,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 163840,
+              "compressed_size": 61880,
+              "transform": "Float32Pred4",
+              "backend": "CM-ARC-Lite",
+              "streams": 5,
+              "crc32": "d5c5498f"
+            },
+            {
+              "index": 1,
+              "raw_size": 76160,
+              "compressed_size": 35354,
+              "transform": "X86Bcj",
+              "backend": "CM-ARC-Lite",
+              "streams": 1,
+              "crc32": "e938c001"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 97327,
+          "ratio": 2.4659,
+          "bpb": 3.2442,
+          "comp_time_s": 1.0656,
+          "decomp_time_s": 0.467,
+          "comp_mb_s": 0.21,
+          "decomp_mb_s": 0.49,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 163840,
+              "compressed_size": 61887,
+              "transform": "Float32Pred4",
+              "backend": "CM-ARC-Ultra",
+              "streams": 5,
+              "crc32": "d5c5498f"
+            },
+            {
+              "index": 1,
+              "raw_size": 76160,
+              "compressed_size": 35382,
+              "transform": "X86Bcj",
+              "backend": "CM-ARC-Ultra",
+              "streams": 1,
+              "crc32": "e938c001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "file": "random_control.bin",
+      "label": "Random Entropy Control",
+      "category": "Incompressible",
+      "original_size": 184320,
+      "sha256": "aa9343ffe85484d6e974e18351327a723b344c8f60462e3ce0b704b2ed8f8856",
+      "results": {
+        "gzip-9": {
+          "compressed_size": 184386,
+          "ratio": 0.9996,
+          "bpb": 8.0029,
+          "comp_time_s": 0.009,
+          "decomp_time_s": 0.0001,
+          "comp_mb_s": 19.56,
+          "decomp_mb_s": 1345.14,
+          "verified_sha256": true
+        },
+        "zstd-3": {
+          "compressed_size": 184335,
+          "ratio": 0.9999,
+          "bpb": 8.0007,
+          "comp_time_s": 0.0004,
+          "decomp_time_s": 0.0001,
+          "comp_mb_s": 484.79,
+          "decomp_mb_s": 1218.28,
+          "verified_sha256": true
+        },
+        "zstd-19": {
+          "compressed_size": 184335,
+          "ratio": 0.9999,
+          "bpb": 8.0007,
+          "comp_time_s": 0.0285,
+          "decomp_time_s": 0.0001,
+          "comp_mb_s": 6.18,
+          "decomp_mb_s": 1835.66,
+          "verified_sha256": true
+        },
+        "bzip2-9": {
+          "compressed_size": 185524,
+          "ratio": 0.9935,
+          "bpb": 8.0523,
+          "comp_time_s": 0.0269,
+          "decomp_time_s": 0.0124,
+          "comp_mb_s": 6.53,
+          "decomp_mb_s": 14.21,
+          "verified_sha256": true
+        },
+        "brotli-11": {
+          "compressed_size": 184325,
+          "ratio": 1.0,
+          "bpb": 8.0002,
+          "comp_time_s": 0.0994,
+          "decomp_time_s": 0.0002,
+          "comp_mb_s": 1.77,
+          "decomp_mb_s": 1046.58,
+          "verified_sha256": true
+        },
+        "xz-9": {
+          "compressed_size": 184392,
+          "ratio": 0.9996,
+          "bpb": 8.0031,
+          "comp_time_s": 0.1316,
+          "decomp_time_s": 0.0003,
+          "comp_mb_s": 1.34,
+          "decomp_mb_s": 517.96,
+          "verified_sha256": true
+        },
+        "prism-1": {
+          "compressed_size": 184362,
+          "ratio": 0.9998,
+          "bpb": 8.0018,
+          "comp_time_s": 0.1194,
+          "decomp_time_s": 0.0051,
+          "comp_mb_s": 1.47,
+          "decomp_mb_s": 34.43,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 184320,
+              "compressed_size": 184320,
+              "transform": "Raw",
+              "backend": "RawPassthrough",
+              "streams": 1,
+              "crc32": "bb06534b"
+            }
+          ]
+        },
+        "prism-3": {
+          "compressed_size": 184362,
+          "ratio": 0.9998,
+          "bpb": 8.0018,
+          "comp_time_s": 0.1159,
+          "decomp_time_s": 0.0055,
+          "comp_mb_s": 1.52,
+          "decomp_mb_s": 32.2,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 184320,
+              "compressed_size": 184320,
+              "transform": "Raw",
+              "backend": "RawPassthrough",
+              "streams": 1,
+              "crc32": "bb06534b"
+            }
+          ]
+        },
+        "prism-9": {
+          "compressed_size": 184362,
+          "ratio": 0.9998,
+          "bpb": 8.0018,
+          "comp_time_s": 0.1261,
+          "decomp_time_s": 0.0053,
+          "comp_mb_s": 1.39,
+          "decomp_mb_s": 32.91,
+          "verified_sha256": true,
+          "blocks": [
+            {
+              "index": 0,
+              "raw_size": 184320,
+              "compressed_size": 184320,
+              "transform": "Raw",
+              "backend": "RawPassthrough",
+              "streams": 1,
+              "crc32": "bb06534b"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "compressible_6": {
+      "gzip-9": {
+        "total_raw": 1410576,
+        "total_compressed": 357068,
+        "ratio": 3.9504,
+        "bpb": 2.0251,
+        "avg_comp_mb_s": 7.74,
+        "avg_decomp_mb_s": 231.94
+      },
+      "zstd-3": {
+        "total_raw": 1410576,
+        "total_compressed": 386646,
+        "ratio": 3.6482,
+        "bpb": 2.1928,
+        "avg_comp_mb_s": 123.42,
+        "avg_decomp_mb_s": 336.31
+      },
+      "zstd-19": {
+        "total_raw": 1410576,
+        "total_compressed": 327290,
+        "ratio": 4.3099,
+        "bpb": 1.8562,
+        "avg_comp_mb_s": 1.66,
+        "avg_decomp_mb_s": 538.09
+      },
+      "bzip2-9": {
+        "total_raw": 1410576,
+        "total_compressed": 325779,
+        "ratio": 4.3299,
+        "bpb": 1.8476,
+        "avg_comp_mb_s": 8.09,
+        "avg_decomp_mb_s": 28.08
+      },
+      "brotli-11": {
+        "total_raw": 1410576,
+        "total_compressed": 310505,
+        "ratio": 4.5428,
+        "bpb": 1.761,
+        "avg_comp_mb_s": 0.27,
+        "avg_decomp_mb_s": 158.26
+      },
+      "xz-9": {
+        "total_raw": 1410576,
+        "total_compressed": 276284,
+        "ratio": 5.1055,
+        "bpb": 1.5669,
+        "avg_comp_mb_s": 1.42,
+        "avg_decomp_mb_s": 42.98
+      },
+      "prism-1": {
+        "total_raw": 1410576,
+        "total_compressed": 201926,
+        "ratio": 6.9856,
+        "bpb": 1.1452,
+        "avg_comp_mb_s": 2.19,
+        "avg_decomp_mb_s": 27.23
+      },
+      "prism-3": {
+        "total_raw": 1410576,
+        "total_compressed": 175865,
+        "ratio": 8.0208,
+        "bpb": 0.9974,
+        "avg_comp_mb_s": 0.93,
+        "avg_decomp_mb_s": 1.79
+      },
+      "prism-9": {
+        "total_raw": 1410576,
+        "total_compressed": 173836,
+        "ratio": 8.1144,
+        "bpb": 0.9859,
+        "avg_comp_mb_s": 0.42,
+        "avg_decomp_mb_s": 0.92
+      }
+    },
+    "all_7": {
+      "gzip-9": {
+        "total_raw": 1594896,
+        "total_compressed": 541454,
+        "ratio": 2.9456,
+        "bpb": 2.7159,
+        "avg_comp_mb_s": 8.32,
+        "avg_decomp_mb_s": 257.8
+      },
+      "zstd-3": {
+        "total_raw": 1594896,
+        "total_compressed": 570981,
+        "ratio": 2.7933,
+        "bpb": 2.864,
+        "avg_comp_mb_s": 134.6,
+        "avg_decomp_mb_s": 370.98
+      },
+      "zstd-19": {
+        "total_raw": 1594896,
+        "total_compressed": 511625,
+        "ratio": 3.1173,
+        "bpb": 2.5663,
+        "avg_comp_mb_s": 1.82,
+        "avg_decomp_mb_s": 585.0
+      },
+      "bzip2-9": {
+        "total_raw": 1594896,
+        "total_compressed": 511303,
+        "ratio": 3.1193,
+        "bpb": 2.5647,
+        "avg_comp_mb_s": 7.88,
+        "avg_decomp_mb_s": 25.22
+      },
+      "brotli-11": {
+        "total_raw": 1594896,
+        "total_compressed": 494830,
+        "ratio": 3.2231,
+        "bpb": 2.4821,
+        "avg_comp_mb_s": 0.3,
+        "avg_decomp_mb_s": 174.83
+      },
+      "xz-9": {
+        "total_raw": 1594896,
+        "total_compressed": 460676,
+        "ratio": 3.4621,
+        "bpb": 2.3108,
+        "avg_comp_mb_s": 1.41,
+        "avg_decomp_mb_s": 48.13
+      },
+      "prism-1": {
+        "total_raw": 1594896,
+        "total_compressed": 386288,
+        "ratio": 4.1288,
+        "bpb": 1.9376,
+        "avg_comp_mb_s": 2.08,
+        "avg_decomp_mb_s": 27.91
+      },
+      "prism-3": {
+        "total_raw": 1594896,
+        "total_compressed": 360227,
+        "ratio": 4.4275,
+        "bpb": 1.8069,
+        "avg_comp_mb_s": 0.98,
+        "avg_decomp_mb_s": 2.0
+      },
+      "prism-9": {
+        "total_raw": 1594896,
+        "total_compressed": 358198,
+        "ratio": 4.4526,
+        "bpb": 1.7967,
+        "avg_comp_mb_s": 0.46,
+        "avg_decomp_mb_s": 1.04
+      }
+    }
+  }
+}

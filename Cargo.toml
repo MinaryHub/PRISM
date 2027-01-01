@@ -1,0 +1,27 @@
+[package]
+name = "prism-codec"
+version = "1.0.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/MinaryHub/PRISM"
+description = "PRISM: Predictive Structural & Multi-Context Mixing Lossless Compression Engine & Developer SDK (Rust, C/C++, Python)"
+keywords = ["compression", "lossless", "rans", "context-mixing", "codec"]
+categories = ["compression", "algorithms"]
+
+[lib]
+name = "prism_codec"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "prism"
+path = "src/main.rs"
+
+[[bin]]
+name = "prism-demo"
+path = "src/bin/prism_demo.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

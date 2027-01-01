@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM v1.0.0 — 인터랙티브 무손실 압축 체험실</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1a2340;
+      --border: #273357;
+      --fg: #eef2ff;
+      --muted: #9aa7cc;
+      --primary: #5b8cff;
+      --accent: #34d399;
+      --warn: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #dbe3f0;
+        --fg: #0f172a;
+        --muted: #475569;
+        --primary: #2563eb;
+        --accent: #059669;
+        --warn: #d97706;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--fg); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); }
+    .badge.ok { color: var(--accent); }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 10px; }
+    .tab { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .step-num { display: inline-flex; width: 24px; height: 24px; border-radius: 999px; align-items: center; justify-content: center; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; margin-right: 8px; }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    h3 { margin: 0 0 8px; font-size: 14px; }
+    p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    strong { color: var(--fg); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    textarea { width: 100%; min-height: 175px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 12px; resize: vertical; }
+    .stream-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; overflow-x: auto; }
+    .stream-title { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--fg); }
+    .pill { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-family: var(--mono); }
+    .bar-row { display: grid; grid-template-columns: 100px 1fr 130px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12px; }
+    .bar-track { height: 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s; }
+    .mono { font-family: var(--mono); }
+    .ok-text { color: var(--accent); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    code { font-family: var(--mono); background: var(--bg); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badges">
+          <span class="badge">PRISM v1.0.0 · Offline Interactive Lab</span>
+          <span class="badge ok">100% 무손실 (SHA-256)</span>
+          <span class="badge ok">평균 8.11배 압축 (0.986 bpb)</span>
+        </div>
+        <h1>PRISM 무손실 압축 인터랙티브 체험실</h1>
+        <p class="sub">인터넷 연결 없이 브라우저에서 바로 실행되는 PRISM 구조 분해 시뮬레이터 &amp; 실측 벤치마크 탐색기</p>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="guide">쉬운 앱 설명</button>
+        <button class="tab" data-tab="lab">실시간 구조 분해 체험</button>
+        <button class="tab" data-tab="bench">7종 실측 벤치마크</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: Plain-Korean Guide -->
+    <section id="panel-guide" class="panel active">
+      <div class="card">
+        <h2>한 줄로 이해하는 PRISM</h2>
+        <p style="font-size:14px;color:var(--fg);">
+          <strong>“글자·숫자 하나도 틀리지 않고 100% 원본 그대로 되돌리면서, 일반 ZIP(gzip)보다 절반 이하 크기, 최고급 xz보다 37% 더 작게 줄여주는 똑똑한 압축 엔진”</strong>
+        </p>
+        <p>Rust · C/C++ FFI · Python SDK · CLI 도구(`prism`, `prism-demo`)를 모두 제공하며 외부 의존성이 0개입니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="step-num">1</span>종류별로 먼저 분류해요</h3>
+          <p>여행 가방을 쌀 때 옷·신발·세면도구를 따로 모으듯, 표(CSV)·JSON·로그 파일에서 <strong>날짜끼리, 숫자끼리, 문자끼리</strong> 모으고 변하는 숫자는 <strong>이전 값과의 차이(+0.02)</strong>만 적습니다.</p>
+        </div>
+        <div class="card">
+          <h3><span class="step-num">2</span>자동완성처럼 예측해요</h3>
+          <p>스마트폰 자동완성처럼 <strong>10개의 작은 예측 모델</strong>이 문맥·단어·들여쓰기를 보고 다음 내용을 실시간 예측하여, 이미 예상한 내용은 극소량의 비트만 기록합니다.</p>
+        </div>
+        <div class="card">
+          <h3><span class="step-num">3</span>제일 작은 상자 &amp; 이중 안전장치</h3>
+          <p>여러 압축 방식을 직접 비교해 <strong>가장 작아진 결과만 채택</strong>하고, 안 줄어드는 난수 파일은 그대로 통과시켜 팽창을 막습니다. 복원 시 CRC32 + 64-bit 해시로 손상을 100% 탐지합니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>개발자 3초 시작하기 (Rust · C · Python)</h3>
+        <div class="grid-3">
+          <div class="stream-box"><strong>Rust</strong><br>let c = prism_codec::compress(&amp;raw, &amp;CompressOptions::with_level(3));<br>let r = prism_codec::decompress(&amp;c)?;</div>
+          <div class="stream-box"><strong>C / C++ (prism.h)</strong><br>prism_compress(src, len, dst, cap, 3);<br>prism_decompress(dst, clen, out, orig);</div>
+          <div class="stream-box"><strong>Python (prism.py)</strong><br>import prism<br>c = prism.compress(raw, level=3)<br>r = prism.decompress(c)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Live Structural Decomposition Lab -->
+    <section id="panel-lab" class="panel">
+      <div class="card">
+        <h2>실시간 ASTD 구조 분해 시뮬레이터</h2>
+        <p>아래 예제를 선택하거나 직접 CSV / NDJSON / 로그를 붙여 넣으면, PRISM이 데이터를 어떻게 동질 서브스트림과 변화량(Delta)으로 분해해 엔트로피를 급감시키는지 실시간으로 보여줍니다.</p>
+        <div class="controls">
+          <button class="btn primary" id="preset-csv">IoT 센서 CSV 예제</button>
+          <button class="btn" id="preset-json">웹 API NDJSON 예제</button>
+          <button class="btn" id="preset-log">Nginx 접속 로그 예제</button>
+          <span style="margin-left:auto;font-size:12px;color:var(--muted);" id="lab-summary"></span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>원본 입력 데이터 (편집 가능)</h3>
+            <textarea id="lab-input"></textarea>
+          </div>
+          <div>
+            <h3>PRISM ASTD 분해 결과 (서브스트림별 엔트로피)</h3>
+            <div id="lab-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Benchmark Explorer -->
+    <section id="panel-bench" class="panel">
+      <div class="card">
+        <div class="controls">
+          <h2 style="margin:0;">7종 코퍼스 실측 벤치마크 (SHA-256 100% 검증)</h2>
+          <select id="bench-ds" class="btn" style="margin-left:auto;">
+            <option value="agg">전체 6종 합산 (1.41 MB · 0.986 bpb)</option>
+            <option value="csv">IoT 센서 CSV (268 KB · 40.87x)</option>
+            <option value="json">API Telemetry NDJSON (296 KB · 34.98x)</option>
+            <option value="log">Nginx Access Logs (237 KB · 21.13x)</option>
+            <option value="bin">Float32 Tensor + ELF (234 KB · 2.47x)</option>
+            <option value="code">Rust + Python Source (278 KB · 6.02x)</option>
+            <option value="md">Korean + English Docs (64 KB · 28.43x)</option>
+          </select>
+        </div>
+        <div id="bench-bars"></div>
+        <div style="overflow-x:auto;margin-top:16px;">
+          <table>
+            <thead>
+              <tr><th>데이터셋</th><th>원본</th><th>gzip -9</th><th>zstd -19</th><th>brotli -11</th><th>xz -9</th><th>PRISM -1</th><th>PRISM -3</th><th>PRISM -9</th></tr>
+            </thead>
+            <tbody id="bench-table" class="mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + t));
+      });
+    });
+
+    // Live ASTD Decomposition Simulator
+    const PRESETS = {
+      csv: [
+        "epoch_ms,device_id,temp_c,voltage_mv,health",
+        "1767182400250,DEV-001,22.41,3301,NOMINAL",
+        "1767182400500,DEV-002,25.80,3312,NOMINAL",
+        "1767182400750,DEV-001,22.43,3302,NOMINAL",
+        "1767182401000,DEV-002,25.82,3311,NOMINAL",
+        "1767182401250,DEV-001,22.42,3301,NOMINAL",
+        "1767182401500,DEV-002,25.85,3313,WARM"
+      ].join("\n"),
+      json: [
+        '{"req_id":900100,"ts":"2027-01-01T12:00:01.010Z","service":"checkout","latency_ms":14.20,"status":200}',
+        '{"req_id":900103,"ts":"2027-01-01T12:00:01.085Z","service":"checkout","latency_ms":14.35,"status":200}',
+        '{"req_id":900106,"ts":"2027-01-01T12:00:01.140Z","service":"auth-edge","latency_ms":14.12,"status":200}',
+        '{"req_id":900109,"ts":"2027-01-01T12:00:01.215Z","service":"checkout","latency_ms":14.28,"status":201}'
+      ].join("\n"),
+      log: [
+        '10.24.1.12 - - [01/Jan/2027:00:00:01 +0900] "GET /api/v2/feed HTTP/2.0" 200 1024',
+        '10.24.1.14 - - [01/Jan/2027:00:00:02 +0900] "GET /api/v2/feed HTTP/2.0" 200 1040',
+        '10.24.1.15 - - [01/Jan/2027:00:00:04 +0900] "POST /api/v2/cart HTTP/2.0" 201 1056',
+        '10.24.1.12 - - [01/Jan/2027:00:00:05 +0900] "GET /api/v2/feed HTTP/2.0" 200 1024'
+      ].join("\n")
+    };
+
+    function entropy(str) {
+      if (!str.length) return 0;
+      const freq = {};
+      for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
+      let h = 0;
+      for (const k in freq) { const p = freq[k] / str.length; h -= p * Math.log2(p); }
+      return h;
+    }
+
+    function analyzeInput() {
+      const txt = document.getElementById('lab-input').value.trim();
+      const lines = txt.split(/\r?\n/).filter(Boolean);
+      const rawH = entropy(txt);
+      const out = document.getElementById('lab-output');
+      if (lines.length < 2) {
+        out.innerHTML = '<div class="stream-box">2줄 이상의 데이터를 입력하면 구조 분해 결과가 표시됩니다.</div>';
+        return;
+      }
+
+      if (lines[0].trim().startsWith('{')) {
+        // NDJSON SkeletonColumnar preview
+        const valRe = /:\s*("([^"]*)"|-?\d+(?:\.\d+)?|true|false|null)/g;
+        const skeleton = lines[0].replace(valRe, ': <SLOT>');
+        const cols = [];
+        lines.forEach(l => {
+          const vals = [];
+          let m;
+          const r = new RegExp(valRe);
+          while ((m = r.exec(l)) !== null) vals.push(m[2] !== undefined ? m[2] : m[1]);
+          vals.forEach((v, idx) => { (cols[idx] = cols[idx] || []).push(v); });
+        });
+        document.getElementById('lab-summary').textContent = `감지된 구조: SkeletonColumnar | 원본 엔트로피 ${rawH.toFixed(2)} bpb`;
+        let html = `<div class="stream-box"><div class="stream-title"><span>공통 스켈레톤 (1회만 저장!)</span><span class="pill">중복 구문 제거</span></div>${skeleton.replace(/</g,'&lt;')}</div>`;
+        cols.forEach((col, i) => {
+          const isNum = col.every(v => /^-?\d+(\.\d+)?$/.test(v));
+          let mode = 'Categorical / Front-Coded LCP', preview = col.join(' | ');
+          if (isNum) {
+            const nums = col.map(Number);
+            const deltas = nums.map((v, idx) => idx === 0 ? v : +(v - nums[idx-1]).toFixed(4));
+            mode = 'Numeric Delta (Δ¹)';
+            preview = 'Δ = [' + deltas.join(', ') + ']';
+          }
+          html += `<div class="stream-box"><div class="stream-title"><span>슬롯 컬럼 #${i}</span><span class="pill">${mode}</span></div>${preview}</div>`;
+        });
+        out.innerHTML = html;
+      } else {
+        // CSV / Log RecordColumnar preview
+        const delim = lines[0].includes(',') ? ',' : ' ';
+        const hasHeader = delim === ',' && !/\d/.test(lines[0]) && /\d/.test(lines[1]);
+        const headers = hasHeader ? lines[0].split(',') : [];
+        const dataLines = hasHeader ? lines.slice(1) : lines;
+        const cols = [];
+        dataLines.forEach(l => {
+          const parts = delim === ' ' ? l.match(/"[^"]*"|\[[^\]]*\]|\S+/g) || [] : l.split(',');
+          parts.forEach((p, idx) => { (cols[idx] = cols[idx] || []).push(p); });
+        });
+        document.getElementById('lab-summary').textContent = `감지된 구조: RecordColumnar (${delim === ',' ? 'CSV' : 'Log'}) | 원본 엔트로피 ${rawH.toFixed(2)} bpb`;
+        let html = hasHeader ? `<div class="stream-box"><div class="stream-title"><span>CSV 1행 헤더 (예외 스트림 자동 분리)</span><span class="pill">수치 컬럼 보호</span></div>${lines[0]}</div>` : '';
+        cols.forEach((col, i) => {
+          const uniq = new Set(col).size;
+          const isNum = col.every(v => /^-?\d+(\.\d+)?$/.test(v));
+          let mode = uniq <= Math.max(3, col.length / 2) ? `Categorical Dict (${uniq}종)` : 'Front-Back / SubSplit';
+          let preview = col.join(' | ');
+          if (isNum) {
+            const nums = col.map(Number);
+            const deltas = nums.map((v, idx) => idx === 0 ? v : +(v - nums[idx-1]).toFixed(4));
+            mode = 'Numeric / Key-Grouped Delta';
+            preview = 'Δ = [' + deltas.join(', ') + ']';
+          }
+          const name = headers[i] ? `컬럼 #${i} (${headers[i]})` : `컬럼 #${i}`;
+          html += `<div class="stream-box"><div class="stream-title"><span>${name}</span><span class="pill">${mode}</span></div>${preview}</div>`;
+        });
+        out.innerHTML = html;
+      }
+    }
+
+    const labInput = document.getElementById('lab-input');
+    labInput.value = PRESETS.csv;
+    labInput.addEventListener('input', analyzeInput);
+    document.getElementById('preset-csv').addEventListener('click', () => { labInput.value = PRESETS.csv; analyzeInput(); });
+    document.getElementById('preset-json').addEventListener('click', () => { labInput.value = PRESETS.json; analyzeInput(); });
+    document.getElementById('preset-log').addEventListener('click', () => { labInput.value = PRESETS.log; analyzeInput(); });
+    analyzeInput();
+
+    // Benchmarks
+    const BM = {
+      agg:  { name: "6종 합산", raw: "1,410.6 KB", bpb: { "PRISM -9": 0.986, "PRISM -3": 0.997, "PRISM -1": 1.145, "xz -9": 1.567, "brotli -11": 1.761, "zstd -19": 1.856, "gzip -9": 2.025 } },
+      csv:  { name: "IoT CSV",  raw: "267.8 KB",   bpb: { "PRISM -9": 0.196, "PRISM -3": 0.197, "PRISM -1": 0.204, "xz -9": 0.836, "brotli -11": 0.890, "zstd -19": 1.062, "gzip -9": 1.323 } },
+      json: { name: "API JSON", raw: "296.0 KB",   bpb: { "PRISM -9": 0.229, "PRISM -3": 0.230, "PRISM -1": 0.306, "xz -9": 0.674, "brotli -11": 0.613, "zstd -19": 0.668, "gzip -9": 0.852 } },
+      log:  { name: "Nginx Log",raw: "236.9 KB",   bpb: { "PRISM -9": 0.379, "PRISM -3": 0.386, "PRISM -1": 0.477, "xz -9": 0.677, "brotli -11": 0.670, "zstd -19": 0.706, "gzip -9": 0.799 } },
+      bin:  { name: "Float32+ELF", raw: "234.4 KB",bpb: { "PRISM -9": 3.244, "PRISM -3": 3.243, "PRISM -1": 3.443, "xz -9": 4.754, "brotli -11": 5.974, "zstd -19": 6.128, "gzip -9": 6.226 } },
+      code: { name: "Source Code", raw: "278.3 KB",bpb: { "PRISM -9": 1.329, "PRISM -3": 1.374, "PRISM -1": 1.740, "xz -9": 1.573, "brotli -11": 1.534, "zstd -19": 1.610, "gzip -9": 1.823 } },
+      md:   { name: "KO+EN Docs",  raw: "64.1 KB", bpb: { "PRISM -9": 0.281, "PRISM -3": 0.300, "PRISM -1": 0.439, "xz -9": 0.359, "brotli -11": 0.315, "zstd -19": 0.358, "gzip -9": 0.425 } }
+    };
+
+    function renderBench() {
+      const ds = BM[document.getElementById('bench-ds').value];
+      const entries = Object.entries(ds.bpb).sort((a, b) => a[1] - b[1]);
+      const max = Math.max(...entries.map(e => e[1]));
+      document.getElementById('bench-bars').innerHTML = entries.map(([k, v], i) => {
+        const isP = k.startsWith("PRISM");
+        const pct = Math.max(4, (v / max) * 100);
+        const col = isP ? (i === 0 ? "var(--accent)" : "var(--primary)") : "var(--muted)";
+        return `<div class="bar-row">
+          <div style="font-weight:${isP?700:400}">${k}${i===0&&isP?' ★':''}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${col};opacity:${isP?1:0.45}"></div></div>
+          <div class="mono" style="text-align:right;font-weight:${isP?700:400}">${v.toFixed(3)} bpb (${(8/v).toFixed(2)}x)</div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('bench-ds').addEventListener('change', renderBench);
+    renderBench();
+
+    document.getElementById('bench-table').innerHTML = Object.values(BM).map(d => {
+      const b = d.bpb;
+      return `<tr>
+        <td style="font-family:var(--sans);font-weight:600">${d.name}</td><td>${d.raw}</td>
+        <td>${b["gzip -9"].toFixed(3)}</td><td>${b["zstd -19"].toFixed(3)}</td><td>${b["brotli -11"].toFixed(3)}</td><td>${b["xz -9"].toFixed(3)}</td>
+        <td>${b["PRISM -1"].toFixed(3)}</td><td>${b["PRISM -3"].toFixed(3)}</td><td class="ok-text">${b["PRISM -9"].toFixed(3)}</td>
+      </tr>`;
+    }).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/target/
+/dist/
+/benchmarks/corpus/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.prsm
+/examples/c_example
+.DS_Store

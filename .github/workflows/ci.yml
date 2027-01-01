@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test & SDK Verification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run Rust unit, FFI, integration & adversarial tests
+        run: cargo test --release
+
+      - name: Build CLI, Demo, Native Libraries & Examples
+        run: cargo build --release --lib --bins --examples
+
+      - name: Run Rust examples & Demo binary
+        run: |
+          cargo run --release --example basic_memory
+          cargo run --release --example streaming_io
+          cargo run --release --bin prism-demo
+
+      - name: Compile & run C FFI example (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          gcc -O2 examples/c_example.c -Iinclude -Ltarget/release -lprism_codec \
+            -Wl,-rpath,'$ORIGIN/../target/release' -lm -lpthread -ldl -o /tmp/prism_c_example
+          /tmp/prism_c_example
+
+      - name: Run Python SDK example
+        run: python3 examples/python_example.py
